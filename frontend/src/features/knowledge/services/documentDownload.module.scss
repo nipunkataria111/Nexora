@@ -1,0 +1,12 @@
+@use "../../../styles/tokens" as *;
+
+// A text or JSON document: as written, with long lines wrapped to the page.
+.plain {
+  margin: 0;
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  line-height: $line-height-code;
+  color: $color-text-primary;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

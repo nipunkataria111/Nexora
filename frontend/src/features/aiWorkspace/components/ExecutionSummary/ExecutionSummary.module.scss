@@ -1,0 +1,18 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.summary {
+  padding-left: $chat-avatar-gutter;
+  @include text($font-size-md, $line-height-sm-plus);
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+
+  @include respond-below($breakpoint-tablet) {
+    padding-left: 0;
+  }
+}
+
+/* Being written, or not available: said quietly, in the place the summary will take. */
+.quiet {
+  color: $color-text-secondary;
+}

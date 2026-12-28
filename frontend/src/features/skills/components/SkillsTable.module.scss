@@ -1,0 +1,58 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Column proportions from the design (1174px table: 548 / 146 / 200 / 280).
+.nameColumn {
+  width: 46.7%;
+}
+
+.statusColumn {
+  width: 12.4%;
+}
+
+.updatedColumn {
+  width: 17%;
+}
+
+.actionsColumn {
+  width: 23.9%;
+}
+
+.linkedRow {
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.nameCell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.skillName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+  text-decoration: none;
+
+  @include focus-visible-ring;
+
+  .linkedRow:hover & {
+    color: $color-primary;
+  }
+}
+
+.description {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  @include truncate;
+  max-width: $table-description-max-width;
+  color: $color-text-muted;
+}

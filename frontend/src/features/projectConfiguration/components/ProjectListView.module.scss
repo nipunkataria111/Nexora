@@ -1,0 +1,57 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Figma 170:4744: one card holds the filters, the table and the pagination footer.
+.card {
+  @include card-surface;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: $border-width solid $color-border-subtle;
+}
+
+.search {
+  width: $toolbar-search-width-compact;
+}
+
+.filter {
+  width: $toolbar-status-filter-width-labelled;
+}
+
+.count {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  margin-left: auto;
+  color: $color-text-muted;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-sm-plus $spacing-lg;
+  border-top: $border-width solid $color-border-subtle;
+}
+
+.range,
+.pageLabel {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.pageControls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+}
+
+.pageLabel {
+  padding: 0 $spacing-sm;
+  color: $color-text-secondary;
+}

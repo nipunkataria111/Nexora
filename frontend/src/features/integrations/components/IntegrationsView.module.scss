@@ -1,0 +1,8 @@
+@use "../../../styles/tokens" as *;
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  max-width: $page-content-max-width;
+}

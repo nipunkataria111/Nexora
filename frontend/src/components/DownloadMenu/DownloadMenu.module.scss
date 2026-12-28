@@ -1,0 +1,50 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.container {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + #{$spacing-2xs});
+  right: 0;
+  z-index: $z-index-dropdown;
+  display: flex;
+  flex-direction: column;
+  // As wide as its longest choice: left to itself it would be only as wide as the button above it.
+  width: max-content;
+  min-width: 176px;
+  padding: $spacing-2xs;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-dropdown;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  padding: $spacing-xs $spacing-sm-plus;
+  background: transparent;
+  border: 0;
+  border-radius: $radius-sm;
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  @include focus-visible-ring;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-surface-muted;
+  }
+}
+
+.fileType {
+  @include helper-text;
+  color: $color-text-muted;
+}

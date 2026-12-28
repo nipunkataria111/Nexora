@@ -1,0 +1,26 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.toast {
+  @include card-surface;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-sm $spacing-sm $spacing-lg;
+  border-left-width: $spacing-2xs;
+  box-shadow: $shadow-overlay;
+}
+
+.success {
+  border-left-color: $color-success-icon;
+}
+
+.error {
+  border-left-color: $color-danger-text;
+}
+
+.message {
+  @include body-md;
+  flex: 1;
+  color: $color-text-primary;
+}

@@ -1,0 +1,146 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// The completed result (Figma 316:4286): a table of records, then the actions that follow.
+.wrapper {
+  padding-left: $chat-avatar-gutter;
+}
+
+.card {
+  @include card-surface;
+}
+
+.header {
+  padding: 14px $spacing-xl;
+  border-bottom: $border-width solid $color-border-subtle;
+}
+
+.title {
+  @include text($font-size-lg, $line-height-lg, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.summary {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  padding-top: $spacing-3xs;
+  color: $color-text-muted;
+}
+
+.rows {
+  padding: $spacing-md $spacing-xl;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-sm-plus 0;
+  border-bottom: $border-width solid $color-border-subtle;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.id {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  flex-shrink: 0;
+  width: 56px;
+  padding-top: $spacing-3xs;
+  letter-spacing: 0.13px;
+  color: $color-text-muted;
+}
+
+.text {
+  @include text($font-size-md, $line-height-md-relaxed);
+  flex: 1;
+  min-width: 0;
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.chip {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  padding: $spacing-3xs $spacing-sm;
+  border: $border-width solid transparent;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+}
+
+.urgent {
+  background: $color-danger-bg;
+  border-color: $color-danger-border;
+  color: $color-danger-text;
+}
+
+.neutral {
+  background: $color-page-bg;
+  border-color: $color-border;
+  color: $color-text-tertiary;
+}
+
+.flag {
+  background: $color-warning-bg;
+  border-color: $color-warning-border;
+  color: $color-warning-text;
+}
+
+.edit {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: flex;
+  flex-shrink: 0;
+  padding: $spacing-2xs;
+  border-radius: $radius-xs;
+  color: $color-text-muted;
+
+  &:hover {
+    background: $color-surface-neutral;
+    color: $color-text-secondary;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-sm;
+  padding-top: $spacing-md;
+}
+
+.action {
+  @include reset-button;
+  @include focus-visible-ring;
+  @include text($font-size-sm, $line-height-md, $font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid transparent;
+  border-radius: $radius-md;
+}
+
+.outline {
+  background: $color-surface;
+  border-color: $color-border-input;
+  box-shadow: $shadow-button;
+  color: $color-text-secondary;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.plain {
+  color: $color-text-tertiary;
+
+  &:hover {
+    background: $color-surface-neutral;
+  }
+}

@@ -1,0 +1,69 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// The tool call and the decision inside an approval card (styled like a question card's form).
+.request {
+  padding-top: $spacing-md;
+}
+
+.label {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: block;
+  margin: 0;
+  padding-bottom: $spacing-xs;
+  color: $color-text-secondary;
+}
+
+.arguments {
+  max-height: 240px;
+  margin: 0 0 $spacing-md;
+  padding: $spacing-sm;
+  overflow: auto;
+  border-radius: $radius-sm;
+  background: $color-surface-neutral;
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  line-height: $line-height-code;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment {
+  @include text($font-size-md, 21px);
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  resize: vertical;
+  color: $color-text-primary;
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+}
+
+.hint {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  display: block;
+  padding-top: $spacing-2xs;
+  color: $color-text-muted;
+}
+
+.error {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  margin: 0;
+  padding-top: $spacing-2xs;
+  color: $color-danger-text;
+}
+
+.restriction {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  margin: 0;
+  padding-top: $spacing-2xs;
+  color: $color-warning-text;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+  padding-top: $spacing-md;
+}

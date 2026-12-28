@@ -1,0 +1,118 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xs;
+  transition: border-color $transition-fast;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: $focus-ring;
+  }
+}
+
+.replyBanner {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $color-warning-text;
+}
+
+.replyTarget {
+  font-weight: $font-weight-medium;
+}
+
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.label,
+.fileInput {
+  @include visually-hidden;
+}
+
+.textArea {
+  @include body-md;
+  display: block;
+  width: 100%;
+  min-height: $ai-composer-min-height;
+  max-height: $ai-composer-max-height;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: $color-text-primary;
+  // Grows with the message where the browser supports it; otherwise it scrolls past max-height.
+  field-sizing: content;
+  overflow-y: auto;
+  resize: none;
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+
+  // The frame draws the focus ring for the whole input.
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.toolButton {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: $radius-md;
+  color: $color-text-tertiary;
+
+  &:hover {
+    background: $color-surface-neutral;
+  }
+}
+
+.workflowSlot {
+  min-width: 0;
+  max-width: $project-switcher-width;
+}
+
+.send {
+  flex-shrink: 0;
+}
+
+.validationMessage {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  padding-inline: $spacing-xs;
+  color: $color-danger-text;
+}

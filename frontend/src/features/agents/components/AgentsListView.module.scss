@@ -1,0 +1,37 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.search {
+  width: $toolbar-search-width;
+}
+
+.statusFilter {
+  width: $toolbar-status-filter-width;
+}
+
+.viewToggle {
+  margin-left: auto;
+}
+
+.results {
+  padding-top: $spacing-md;
+}
+
+.footer {
+  @include helper-text;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding-top: $spacing-lg;
+}
+
+.footerIcon {
+  color: $color-text-placeholder;
+}

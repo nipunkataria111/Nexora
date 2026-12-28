@@ -1,0 +1,48 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.picker {
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+}
+
+.summary {
+  cursor: pointer;
+  font-weight: $font-weight-semibold;
+}
+
+.options {
+  display: grid;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.group {
+  display: grid;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  @include label-caps;
+  margin-bottom: $spacing-sm;
+  padding: 0;
+  color: $color-text-muted;
+}
+
+.option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: $spacing-2xs;
+}

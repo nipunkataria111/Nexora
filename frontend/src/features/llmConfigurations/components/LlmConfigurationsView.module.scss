@@ -1,0 +1,6 @@
+@use "../../../styles/tokens" as *;
+
+// The LLM Configuration design uses a fixed-width content column.
+.view {
+  max-width: $page-content-max-width;
+}

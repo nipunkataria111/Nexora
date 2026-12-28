@@ -1,0 +1,44 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.key {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-primary;
+  font-family: $font-family-mono;
+  overflow-wrap: anywhere;
+}
+
+.source {
+  @include text($font-size-xs, $line-height-xs);
+  padding: $spacing-3xs $spacing-sm;
+  border-radius: $radius-full;
+  background: $color-primary-subtle;
+  color: $color-info-text;
+}
+
+.empty {
+  @include helper-text;
+}

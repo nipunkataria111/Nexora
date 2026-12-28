@@ -1,0 +1,54 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.subheading {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  padding-top: $spacing-xl;
+  padding-bottom: $spacing-sm;
+  color: $color-text-secondary;
+}
+
+.emptyText {
+  @include helper-text;
+}
+
+// ---------- Skill rows ----------
+.rowList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.borderedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-sm-plus $spacing-md;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.rowTitleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.rowActions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.preloadHint {
+  @include helper-text;
+  padding-bottom: $spacing-sm;
+}
+
+.rowTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+}

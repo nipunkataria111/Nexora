@@ -1,0 +1,138 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+$tree-line-gap: $spacing-2xl;
+
+.diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-lg;
+  width: max-content;
+  min-width: 100%;
+  padding: $spacing-3xl $spacing-4xl;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-2xs;
+  max-width: 560px;
+  text-align: center;
+}
+
+.title {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.meta {
+  @include text($font-size-xs, $line-height-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  color: $color-text-muted;
+}
+
+.description {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+// The role agents (manager, orchestrator…) that direct the team.
+.tier {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-lg;
+}
+
+.role {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm;
+  background: $color-primary-subtle;
+  border: $border-width solid $color-primary-border;
+  border-radius: $radius-lg;
+}
+
+.roleNote {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  max-width: $workflow-node-width;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+// The line from the role agents down to the bus that reaches each participant.
+.stem {
+  width: $border-width;
+  height: $tree-line-gap;
+  margin: (-$spacing-lg) 0;
+  background: $color-text-placeholder;
+}
+
+.team {
+  display: flex;
+  justify-content: center;
+}
+
+.memberFlat {
+  padding: 0 $spacing-sm;
+}
+
+// Each participant hangs off a horizontal bus: its own drop line plus a bar to both neighbours.
+.member {
+  position: relative;
+  padding: $tree-line-gap $spacing-sm 0;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    background: $color-text-placeholder;
+  }
+
+  &::before {
+    left: 50%;
+    width: $border-width;
+    height: $tree-line-gap;
+  }
+
+  &::after {
+    left: 0;
+    right: 0;
+    height: $border-width;
+  }
+
+  &:first-child::after {
+    left: 50%;
+  }
+
+  &:last-child::after {
+    right: 50%;
+  }
+
+  &:only-child::after {
+    display: none;
+  }
+}
+
+.limits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding-top: $spacing-sm;
+}
+
+.limit {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  padding: $spacing-2xs $spacing-md;
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+  color: $color-text-muted;
+}

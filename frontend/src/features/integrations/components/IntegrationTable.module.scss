@@ -1,0 +1,26 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-2xs;
+}
+
+.detail {
+  @include helper-text;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-2xs;
+}
+
+.selected {
+  background: $color-info-row-bg;
+  cursor: pointer;
+}

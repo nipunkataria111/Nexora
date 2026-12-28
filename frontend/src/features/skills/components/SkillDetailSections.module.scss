@@ -1,0 +1,17 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.block {
+  padding-top: $spacing-xl;
+}
+
+.blockTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-secondary;
+}
+
+.blockText {
+  @include text($font-size-md, $line-height-md-relaxed);
+  padding-top: $spacing-2xs;
+  color: $color-text-secondary;
+}

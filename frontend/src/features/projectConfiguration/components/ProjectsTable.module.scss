@@ -1,0 +1,61 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Column proportions: Actions is fixed (one button); the rest share the remaining width.
+.nameColumn {
+  width: 30%;
+}
+
+.domainColumn {
+  width: 18%;
+}
+
+.managerColumn {
+  width: 22%;
+}
+
+.statusColumn {
+  width: 14%;
+}
+
+.actionsColumn {
+  width: $project-actions-column-width;
+}
+
+.nameCell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.projectName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  @include truncate;
+  max-width: 100%;
+  align-self: flex-start;
+  border-radius: $radius-xs;
+  color: $color-text-primary;
+  text-decoration: none;
+  @include focus-visible-ring;
+
+  &:hover {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+.tenant {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  @include truncate;
+  color: $color-text-muted;
+}
+
+.muted {
+  color: $color-text-muted;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-xs;
+}

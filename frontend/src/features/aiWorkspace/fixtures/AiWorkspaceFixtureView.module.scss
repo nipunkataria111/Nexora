@@ -1,0 +1,54 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Marks the screen as a simulated scenario; it sits in the empty right end of the top bar.
+.badge {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  position: fixed;
+  top: $spacing-md;
+  right: $spacing-xl;
+  z-index: $z-index-toast;
+  padding: $spacing-2xs $spacing-sm;
+  background: $color-warning-bg;
+  border: $border-width solid $color-warning-border;
+  border-radius: $radius-sm;
+  color: $color-warning-text;
+}
+
+// "Prototype controls (simulated)" from the Figma frames; only ever shown in these scenarios.
+.controls {
+  padding-bottom: $spacing-sm;
+}
+
+.controlsSummary {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  position: relative;
+  padding-left: 17px;
+  color: $color-text-muted;
+  cursor: pointer;
+  list-style: none;
+
+  &::before {
+    content: "\25B8";
+    position: absolute;
+    left: 0;
+  }
+}
+
+.controlsButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs $spacing-sm;
+  padding-top: $spacing-sm;
+}
+
+.control {
+  @include reset-button;
+  @include text($font-size-sm, $line-height-md, $font-weight-medium);
+  padding: $spacing-xs $spacing-md;
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+  box-shadow: $shadow-button;
+  color: $color-text-secondary;
+}

@@ -1,0 +1,6 @@
+@use "../../../../styles/mixins" as *;
+
+// Announced to screen readers only; the button label already shows the same outcome.
+.announcement {
+  @include visually-hidden;
+}

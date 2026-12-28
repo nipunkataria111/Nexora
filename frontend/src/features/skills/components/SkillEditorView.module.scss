@@ -1,0 +1,103 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.statusCard {
+  @include card-surface;
+  padding: $spacing-4xl $spacing-xl;
+  text-align: center;
+}
+
+.notFound {
+  @include body-md;
+  color: $color-text-secondary;
+}
+
+// "● Unsaved changes" beside the status badge (Figma 40:12973).
+.unsaved {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  color: $color-warning-text;
+
+  &::before {
+    content: "";
+    width: $spacing-sm;
+    height: $spacing-sm;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding-bottom: $spacing-lg;
+}
+
+.toolbarGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.errorCount {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  color: $color-danger-text;
+}
+
+.activateHint {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.settingsCard {
+  @include card-surface;
+  margin-bottom: $spacing-lg;
+}
+
+.settingsHeading {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  border-bottom: $border-width solid $color-border-subtle;
+}
+
+.settingsToggle {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  color: $color-text-primary;
+  text-align: left;
+}
+
+.toggleChevron {
+  transition: transform $transition-fast;
+}
+
+.toggleChevronCollapsed {
+  transform: rotate(-90deg);
+}
+
+.settingsBody {
+  padding: $spacing-lg;
+}
+
+.fileHint {
+  @include text($font-size-2xs, $line-height-2xs);
+  padding: 0 $spacing-md;
+  color: $color-text-placeholder;
+}
+
+.hiddenInput {
+  @include visually-hidden;
+}

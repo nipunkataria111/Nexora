@@ -1,0 +1,37 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-sm $spacing-md;
+  padding-bottom: $spacing-lg;
+  border-bottom: $border-width solid $color-border-subtle;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  grid-column: 1 / -1;
+}

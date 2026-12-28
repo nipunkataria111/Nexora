@@ -1,0 +1,22 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+  padding-bottom: $spacing-lg;
+}
+
+.search {
+  width: $toolbar-search-width;
+
+  @include respond-below($breakpoint-tablet) {
+    width: 100%;
+  }
+}
+
+.filter {
+  min-width: $toolbar-status-filter-width-labelled;
+}

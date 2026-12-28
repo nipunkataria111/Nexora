@@ -1,0 +1,40 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: $spacing-lg;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.title {
+  @include text($font-size-lg, $line-height-lg, $font-weight-semibold);
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  margin-left: auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}

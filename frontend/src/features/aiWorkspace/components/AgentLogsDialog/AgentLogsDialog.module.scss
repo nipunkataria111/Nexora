@@ -1,0 +1,60 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.empty {
+  @include text($font-size-md, $line-height-md-relaxed);
+  color: $color-text-muted;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm-plus;
+}
+
+.entry {
+  padding: $spacing-sm-plus $spacing-md;
+  background: $color-surface-muted;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.entryHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.type {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.time {
+  @include text($font-size-xs, $line-height-xs);
+  color: $color-text-muted;
+}
+
+.data {
+  padding-top: $spacing-xs;
+}
+
+.field {
+  padding-top: $spacing-2xs;
+}
+
+.fieldName {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  color: $color-text-muted;
+}
+
+.fieldValue {
+  @include text($font-size-code, $line-height-code);
+  max-height: $test-output-max-height;
+  overflow: auto;
+  font-family: $font-family-mono;
+  color: $color-text-secondary;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

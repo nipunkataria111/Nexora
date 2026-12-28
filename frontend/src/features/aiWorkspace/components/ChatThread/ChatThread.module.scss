@@ -1,0 +1,59 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.thread {
+  width: 100%;
+}
+
+.announcement {
+  @include visually-hidden;
+}
+
+// Every item sits 12px below the one before it (Figma: each row carries a 12px top padding).
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.actions,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  padding-top: $spacing-md;
+}
+
+// A run's documents and footer sit under its card, in line with it.
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding-left: $chat-avatar-gutter;
+
+  @include respond-below($breakpoint-tablet) {
+    padding-left: 0;
+  }
+}
+
+thinking {
+  @include body-md;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $color-text-muted;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

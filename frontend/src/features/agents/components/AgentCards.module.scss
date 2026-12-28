@@ -1,0 +1,76 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($card-min-width, 1fr));
+  gap: $spacing-lg;
+}
+
+.card {
+  @include card-surface;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-lg $spacing-xl;
+  cursor: pointer;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.name {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  @include stretched-link($radius-lg);
+  color: $color-text-primary;
+  text-decoration: none;
+
+  .card:hover & {
+    color: $color-primary;
+  }
+}
+
+.description {
+  @include helper-text;
+  flex: 1;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-md;
+  padding-top: $spacing-sm;
+  border-top: $border-width solid $color-border-subtle;
+}
+
+.metaItem {
+  min-width: 0;
+}
+
+.metaTerm {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.metaValue {
+  @include text($font-size-md, $line-height-md);
+  color: $color-text-secondary;
+}
+
+.status {
+  @include card-surface;
+  @include body-md;
+  padding: $spacing-4xl $spacing-lg;
+  color: $color-text-muted;
+  text-align: center;
+}

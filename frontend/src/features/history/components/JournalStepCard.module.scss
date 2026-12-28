@@ -1,0 +1,271 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.step {
+  position: relative;
+  display: flex;
+  gap: $spacing-md;
+
+  // Connector from this step's marker down to the next one's: the order the steps ran in.
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(#{$spacing-lg} + #{$step-indicator-size} + #{$spacing-3xs});
+    bottom: calc(-1 * #{$spacing-md});
+    left: calc(#{$step-indicator-size} / 2);
+    width: $border-width;
+    background: $color-border;
+  }
+}
+
+.marker {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $step-indicator-size;
+  height: $step-indicator-size;
+  margin-top: $spacing-lg;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-full;
+  background: $color-surface;
+  color: $color-text-muted;
+}
+
+.marker-completed {
+  border-color: $color-success-icon;
+  background: $color-success-icon;
+  color: $color-text-inverse;
+}
+
+.marker-failed {
+  border-color: $color-danger-text;
+  background: $color-danger-text;
+  color: $color-text-inverse;
+}
+
+.marker-running {
+  border-color: $color-primary;
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.marker-incomplete {
+  border-color: $color-warning-text;
+  background: $color-warning-bg;
+  color: $color-warning-text;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card {
+  flex: 1;
+  min-width: 0;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+
+  .step-failed & {
+    border-color: $color-danger-border;
+  }
+
+  .step-running & {
+    border-color: $color-primary-border;
+  }
+}
+
+.header {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  text-align: left;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+
+  @include respond-below($breakpoint-tablet) {
+    flex-wrap: wrap;
+  }
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-sm;
+  color: $color-text-primary;
+}
+
+.position {
+  @include label-caps;
+  color: $color-text-muted;
+}
+
+.subtitle {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+  font-family: $font-family-mono;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.metaText {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  color: $color-text-muted;
+  transition: transform $transition-fast;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg $spacing-lg;
+  border-top: $border-width solid $color-border-subtle;
+}
+
+.error {
+  @include body-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3xs;
+  padding: $spacing-md;
+  border: $border-width solid $color-danger-border;
+  border-radius: $radius-md;
+  background: $color-danger-bg;
+  color: $color-danger-text;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  border-bottom: $border-width solid $color-border-subtle;
+  padding-bottom: $spacing-md;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.sectionSummary {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  @include focus-visible-ring;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  border-radius: $radius-xs;
+  color: $color-text-secondary;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.sectionChevron {
+  color: $color-text-muted;
+  transition: transform $transition-fast;
+
+  details[open] > .sectionSummary > & {
+    transform: rotate(90deg);
+  }
+}
+
+.count {
+  @include text($font-size-xs, $line-height-xs);
+  padding: $spacing-3xs $spacing-xs;
+  border-radius: $radius-full;
+  background: $color-surface-neutral;
+  color: $color-text-muted;
+}
+
+.sectionBody {
+  padding-top: $spacing-md;
+}
+
+.plainList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.agentText {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  margin-bottom: $spacing-md;
+}
+
+.agentLabel {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.note {
+  @include helper-text;
+  margin-top: $spacing-sm;
+}
+
+.mono {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-primary;
+  font-family: $font-family-mono;
+  overflow-wrap: anywhere;
+}
+
+.toolName {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,12 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.empty {
+  color: $color-text-placeholder;
+}

@@ -1,0 +1,47 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  border-bottom: $border-width solid $color-border;
+}
+
+.tab {
+  @include reset-button;
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-bottom: -$border-width;
+  padding: $spacing-sm-plus $spacing-sm-plus;
+  border-bottom: $border-width-indicator solid transparent;
+  color: $color-text-tertiary;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast;
+  @include focus-visible-ring;
+
+  &:hover:not(.activeTab) {
+    color: $color-text-primary;
+  }
+}
+
+.activeTab {
+  border-bottom-color: $color-primary;
+  color: $color-primary;
+}
+
+.count {
+  @include text($font-size-2xs, $line-height-2xs, $font-weight-medium);
+  color: $color-text-muted;
+}
+
+.panel {
+  padding-top: $spacing-xl;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

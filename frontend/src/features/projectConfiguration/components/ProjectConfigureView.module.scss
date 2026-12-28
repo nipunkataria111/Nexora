@@ -1,0 +1,97 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.statusCard {
+  @include card-surface;
+  padding: $spacing-4xl $spacing-xl;
+  text-align: center;
+}
+
+.notFound {
+  @include body-md;
+  color: $color-text-secondary;
+}
+
+// ---------- "Project created" banner (Figma 170:5876) ----------
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  background: $color-success-bg;
+  border: $border-width solid $color-success-border;
+  border-radius: $radius-md;
+  color: $color-success-text;
+}
+
+.bannerIcon {
+  margin-top: $spacing-3xs;
+}
+
+.bannerTitle {
+  @include text($font-size-md, $line-height-md-relaxed, $font-weight-medium);
+}
+
+.bannerText {
+  @include text($font-size-md, $line-height-md-relaxed);
+  padding-top: $spacing-3xs;
+}
+
+.bannerDismiss {
+  @include reset-button;
+  border-radius: $radius-xs;
+  color: inherit;
+  text-decoration: underline;
+  @include focus-visible-ring;
+}
+
+// ---------- Sections (Figma 170:5910) ----------
+.workspace {
+  display: grid;
+  grid-template-columns: $configure-nav-width minmax(0, 1fr);
+  gap: $spacing-xl;
+  align-items: start;
+  padding-top: $spacing-2xs;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sectionNav {
+  padding: $spacing-sm;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.sectionLink {
+  @include reset-button;
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: block;
+  width: 100%;
+  padding: $spacing-sm-plus $spacing-md;
+  border-radius: $radius-md;
+  color: $color-text-secondary;
+  text-align: left;
+  @include focus-visible-ring;
+
+  &:hover:not(.sectionLinkActive) {
+    background: $color-surface-muted;
+  }
+}
+
+.sectionLinkActive {
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.sectionBody {
+  min-width: 0;
+}

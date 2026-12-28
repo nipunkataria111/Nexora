@@ -1,0 +1,39 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.search {
+  width: $toolbar-search-width;
+}
+
+.filter {
+  width: $toolbar-status-filter-width-labelled;
+}
+
+.viewToggle {
+  margin-left: auto;
+}
+
+.results {
+  padding-top: $spacing-lg;
+}
+
+// Figma 40:11324 info note under the list.
+.note {
+  @include text($font-size-md, $line-height-md-relaxed);
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+  padding: $spacing-md $spacing-lg;
+  background: $color-primary-subtle;
+  border: $border-width solid $color-primary-border;
+  border-radius: $radius-md;
+  color: $color-info-text;
+}

@@ -1,0 +1,36 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.wrapper {
+  position: relative;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: $spacing-md;
+  transform: translateY(-50%);
+  color: $color-text-placeholder;
+  pointer-events: none;
+}
+
+.input {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  display: block;
+  width: 100%;
+  height: $input-height;
+  padding: 0 $spacing-md 0 ($spacing-md + $icon-size-md + $spacing-md);
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+
+  &:focus-visible {
+    border-color: $color-primary;
+    @include focus-ring;
+  }
+}

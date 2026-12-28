@@ -1,0 +1,120 @@
+@use "../../styles/tokens" as *;
+
+$icon-names: (
+  "alert-triangle",
+  "archive",
+  "arrow-forward",
+  "arrow-left",
+  "arrow-right",
+  "attach",
+  "book-open",
+  "bot",
+  "breadcrumb-chevron",
+  "check",
+  "check-circle",
+  "chevron-down",
+  "chevron-right",
+  "chip",
+  "clock",
+  "close",
+  "copy",
+  "corner-down-right",
+  "download",
+  "edit",
+  "external-link",
+  "eye",
+  "eye-input",
+  "file",
+  "file-attachment",
+  "flask",
+  "folder",
+  "inbox",
+  "info",
+  "layout-grid",
+  "loader",
+  "lock",
+  "logo-mark",
+  "nav-agents",
+  "nav-ai-workspace",
+  "nav-general-settings",
+  "nav-history",
+  "nav-integrations",
+  "nav-knowledge",
+  "nav-llm-configuration",
+  "nav-project-configuration",
+  "nav-projects",
+  "nav-security",
+  "nav-skill-library",
+  "nav-users-roles",
+  "nav-workflows",
+  "node-agent",
+  "node-approval",
+  "node-condition",
+  "node-end",
+  "node-integration",
+  "node-tool",
+  "node-trigger",
+  "paperclip",
+  "pause",
+  "pencil",
+  "pencil-inverse",
+  "play",
+  "plug",
+  "plus",
+  "power",
+  "rocket",
+  "rotate-ccw",
+  "save",
+  "search",
+  "search-field",
+  "select-chevron",
+  "send",
+  "shield",
+  "shield-check",
+  "sidebar-collapse",
+  "sliders",
+  "status-completed",
+  "status-needs-input",
+  "status-queued",
+  "status-running",
+  "target",
+  "trash",
+  "trash-danger",
+  "undo",
+  "upload",
+  "user-check"
+);
+
+$icon-sizes: (
+  "2xs": $icon-size-2xs,
+  "xs": $icon-size-xs,
+  "sm": $icon-size-sm,
+  "md": $icon-size-md,
+  "md-plus": $icon-size-md-plus,
+  "lg": $icon-size-lg,
+  "xl": $icon-size-xl,
+  "2xl": $icon-size-2xl,
+  "3xl": $icon-size-3xl,
+);
+
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+@each $name in $icon-names {
+  .#{$name} {
+    mask-image: url("../../assets/icons/#{$name}.svg");
+  }
+}
+
+@each $size-name, $size-value in $icon-sizes {
+  .size-#{$size-name} {
+    width: $size-value;
+    height: $size-value;
+  }
+}

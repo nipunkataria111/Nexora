@@ -1,0 +1,91 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xl;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.sectionTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-semibold);
+  color: $color-text-primary;
+}
+
+.mono {
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  @include helper-text;
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-lg;
+  background: $color-surface-muted;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.projectHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.projectTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.heldRoles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.heldRole {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.checklistLegend {
+  @include label-caps;
+  padding: 0 0 $spacing-sm;
+  color: $color-text-muted;
+}
+
+.addForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-md;
+
+  > :first-child {
+    align-self: stretch;
+  }
+}

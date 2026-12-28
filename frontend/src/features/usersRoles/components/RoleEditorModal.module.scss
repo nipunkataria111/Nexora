@@ -1,0 +1,28 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.permissions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.permissionsTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-semibold);
+  color: $color-text-primary;
+}
+
+.warning {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  padding: $spacing-sm $spacing-md;
+  background: $color-warning-bg;
+  border: $border-width solid $color-warning-border;
+  border-radius: $radius-md;
+  color: $color-warning-text;
+}

@@ -1,0 +1,105 @@
+@use "../../../../styles/tokens" as *;
+
+.value {
+  position: relative;
+  margin-top: $spacing-2xs;
+}
+
+.toggle {
+  position: absolute;
+  top: $spacing-2xs;
+  right: $spacing-sm;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-primary;
+  font-size: $font-size-xs;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.body {
+  max-height: 320px;
+  padding: $spacing-sm;
+  padding-top: $spacing-lg;
+  overflow: auto;
+  border-radius: $radius-sm;
+  background: $color-surface-neutral;
+  font-size: $font-size-xs;
+  overflow-wrap: anywhere;
+}
+
+.raw {
+  margin: 0;
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  white-space: pre-wrap;
+}
+
+.link,
+.title {
+  color: $color-primary;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  display: block;
+  margin-bottom: $spacing-2xs;
+  font-weight: $font-weight-semibold;
+}
+
+.object {
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  gap: $spacing-2xs;
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(80px, max-content) minmax(0, 1fr);
+  gap: $spacing-sm;
+
+  dt {
+    color: $color-text-muted;
+    font-weight: $font-weight-semibold;
+  }
+
+  dd {
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+.list {
+  display: grid;
+  gap: $spacing-sm;
+  margin: 0;
+  padding-left: $spacing-lg;
+
+  > li + li {
+    padding-top: $spacing-sm;
+    border-top: $border-width solid $color-border-subtle;
+  }
+}
+
+.markdown {
+  min-width: 0;
+}

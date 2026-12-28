@@ -1,0 +1,177 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.container {
+  position: relative;
+}
+
+.trigger {
+  @include reset-button;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+  min-height: $input-height;
+  padding: $spacing-xs $spacing-md;
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+  text-align: left;
+
+  &:focus-visible {
+    border-color: $color-primary;
+    @include focus-ring;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: $color-danger-text;
+  }
+}
+
+.triggerTall {
+  min-height: $input-height-tall;
+}
+
+.compact {
+  gap: $spacing-sm-plus;
+  width: auto;
+  min-width: $project-switcher-width;
+  min-height: 0;
+  padding: $spacing-xs $spacing-sm-plus $spacing-xs $spacing-sm;
+  border-color: $color-border;
+
+  .primaryLine {
+    @include text($font-size-sm, $line-height-xs, $font-weight-medium);
+  }
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.chip {
+  gap: $spacing-xs;
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  padding: $spacing-3xs $spacing-sm;
+  background: $color-surface-neutral;
+  border-color: transparent;
+  border-radius: $radius-sm;
+
+  .primaryLine,
+  .placeholder {
+    @include text($font-size-xs, $line-height-xs-relaxed);
+    color: $color-text-tertiary;
+  }
+
+  // The second line belongs to the list; the chip shows the choice alone.
+  .secondaryLine {
+    display: none;
+  }
+
+  .leadingIconBox {
+    width: auto;
+    height: auto;
+    background: none;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.leadingIconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: $project-icon-box-size;
+  height: $project-icon-box-size;
+  border-radius: $radius-sm;
+  background: $color-surface-neutral;
+  color: $color-text-tertiary;
+}
+
+.caption {
+  @include text($font-size-3xs, $line-height-3xs);
+  color: $color-text-muted;
+}
+
+.triggerText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.primaryLine {
+  @include text($font-size-md, $line-height-md);
+  @include truncate;
+  color: $color-text-primary;
+}
+
+.secondaryLine {
+  @include text($font-size-xs, $line-height-xs);
+  @include truncate;
+  color: $color-text-muted;
+}
+
+.placeholder {
+  @include text($font-size-md, $line-height-md);
+  color: $color-text-placeholder;
+}
+
+.chevron {
+  color: $color-text-muted;
+}
+
+.listbox {
+  position: absolute;
+  top: calc(100% + #{$spacing-2xs});
+  left: 0;
+  right: 0;
+  z-index: $z-index-dropdown;
+  max-height: $dropdown-max-height;
+  padding: $spacing-2xs;
+  overflow-y: auto;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-dropdown;
+}
+
+.listbox-compact {
+  right: auto;
+  min-width: 100%;
+}
+
+.listbox-chip {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + #{$spacing-2xs});
+  min-width: $project-switcher-width;
+  max-width: $project-switcher-width;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-xs $spacing-sm-plus;
+  border-radius: $radius-sm;
+  cursor: pointer;
+}
+
+.highlighted {
+  background: $color-surface-muted;
+}
+
+.selected .primaryLine {
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+}
+
+.empty {
+  @include helper-text;
+  padding: $spacing-sm $spacing-sm-plus;
+}

@@ -1,0 +1,43 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.badge {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  padding: $spacing-3xs $spacing-sm;
+  border: $border-width solid transparent;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+}
+
+.success {
+  background: $color-success-bg;
+  border-color: $color-success-border;
+  color: $color-success-text;
+}
+
+.warning {
+  background: $color-warning-bg;
+  border-color: $color-warning-border;
+  color: $color-warning-text;
+}
+
+.danger {
+  background: $color-danger-bg;
+  border-color: $color-danger-border;
+  color: $color-danger-text;
+}
+
+.neutral {
+  background: $color-surface-neutral;
+  border-color: $color-border;
+  color: $color-text-secondary;
+}
+
+.info {
+  background: $color-primary-subtle;
+  border-color: $color-primary-border;
+  color: $color-primary;
+}

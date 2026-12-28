@@ -1,0 +1,25 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xl;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.sectionTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-semibold);
+  color: $color-text-primary;
+}
+
+.mono {
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  overflow-wrap: anywhere;
+}

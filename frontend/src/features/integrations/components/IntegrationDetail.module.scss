@@ -1,0 +1,55 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.failure {
+  @include body-md;
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width solid $color-danger-border;
+  border-radius: $radius-md;
+  background: $color-danger-bg;
+  color: $color-danger-text;
+}
+
+.notice {
+  @include body-md;
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width solid $color-warning-border;
+  border-radius: $radius-md;
+  background: $color-warning-bg;
+  color: $color-warning-text;
+}
+
+.explanation {
+  @include body-md;
+  margin: 0;
+  color: $color-text-secondary;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.heading {
+  @include text($font-size-lg, $line-height-lg, $font-weight-semibold);
+  margin: 0;
+  color: $color-text-primary;
+}

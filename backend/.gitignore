@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.local/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.import_linter_cache/
+.hypothesis/

@@ -1,0 +1,23 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// A button for keyboard and screen reader users, drawn as the text it replaces.
+.title {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: block;
+  max-width: 100%;
+  border-radius: $radius-xs;
+  color: $color-text-primary;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+
+.error {
+  @include helper-text;
+  display: block;
+  color: $color-danger-text;
+}

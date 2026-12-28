@@ -1,0 +1,146 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.builder {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.runState {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.runStateLabel {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.issues {
+  padding: $spacing-md $spacing-lg;
+  background: $color-danger-bg;
+  border: $border-width solid $color-danger-border;
+  border-radius: $radius-md;
+  color: $color-danger-text;
+}
+
+.issuesTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+}
+
+.issueList {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  padding-top: $spacing-2xs;
+  padding-left: $spacing-xl;
+  list-style: disc;
+}
+
+.workspace {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-lg;
+
+  @include respond-below($breakpoint-tablet) {
+    flex-direction: column;
+  }
+}
+
+// Dotted canvas (Figma 169:2600): 1px #d0d5dd dots on #fcfcfd.
+.canvas {
+  flex: 1;
+  min-width: 0;
+  min-height: $workflow-canvas-min-height;
+  overflow-x: auto;
+  background-color: $color-canvas-bg;
+  background-image: radial-gradient(
+    circle,
+    $color-canvas-dot $border-width,
+    transparent $border-width
+  );
+  background-size: $workflow-canvas-dot-spacing $workflow-canvas-dot-spacing;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  padding: $spacing-5xl + $spacing-sm $spacing-4xl;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+
+  &:last-child .connector {
+    display: none;
+  }
+}
+
+// Concurrent workflows: steps that fan out and run at the same time, stacked in one column.
+// TODO(design): no Figma frame for parallel agents yet; this reuses the canvas tokens.
+.parallelStage {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-sm;
+  border: $border-width dashed $color-text-placeholder;
+  border-radius: $radius-lg;
+}
+
+.parallelTitle {
+  @include text($font-size-sm, $line-height-xs, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.parallelLabel {
+  @include text($font-size-xs, $line-height-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  color: $color-text-muted;
+}
+
+// Parallel agents stack one above another.
+.parallelAgents {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding-top: $spacing-xs;
+}
+
+// Line with an arrowhead between steps (Figma 169:2622).
+.connector {
+  position: relative;
+  width: $workflow-connector-width;
+  height: $border-width;
+  background: $color-text-placeholder;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    border-top: $workflow-connector-arrow-size solid transparent;
+    border-bottom: $workflow-connector-arrow-size solid transparent;
+    border-left: $workflow-connector-arrow-size + $border-width solid $color-text-placeholder;
+    transform: translateY(-50%);
+  }
+}

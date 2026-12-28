@@ -1,0 +1,103 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.emptyState {
+  @include helper-text;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm-plus;
+  padding: $spacing-lg;
+  background: $color-surface-muted;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.emptyIcon {
+  color: $color-text-placeholder;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-2xl;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.summary {
+  min-width: 0;
+}
+
+.skillTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.skillName {
+  @include text($font-size-lg, $line-height-lg, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.skillDescription {
+  @include body-md;
+  padding-top: $spacing-sm;
+  color: $color-text-secondary;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-lg;
+  padding-top: $spacing-lg;
+}
+
+.factTerm {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.factValue {
+  @include text($font-size-sm-plus, $line-height-sm-plus, $font-weight-medium);
+  padding-top: $spacing-3xs;
+  color: $color-text-primary;
+}
+
+.fileChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  padding-top: $spacing-3xs;
+}
+
+.filePanel {
+  overflow: hidden;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.filePanelHeader {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background: $color-surface-muted;
+  border-bottom: $border-width solid $color-border;
+}
+
+.filePanelName {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.filePanelMeta {
+  @include text($font-size-xs, $line-height-xs);
+  color: $color-text-muted;
+}
+
+.filePanelBody {
+  padding: $spacing-md;
+}

@@ -1,0 +1,12 @@
+@use "../../../styles/tokens" as *;
+
+.viewport {
+  position: fixed;
+  right: $spacing-2xl;
+  bottom: $spacing-2xl;
+  z-index: $z-index-toast;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  width: min(100% - #{$spacing-4xl}, 400px);
+}

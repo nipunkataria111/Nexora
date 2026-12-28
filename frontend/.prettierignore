@@ -1,0 +1,8 @@
+dist
+node_modules
+public/mockServiceWorker.js
+package-lock.json
+CODING_STANDARDS.md
+
+coverage
+src/test/generated

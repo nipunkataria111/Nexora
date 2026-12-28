@@ -1,0 +1,28 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.textArea {
+  @include body-md;
+  display: block;
+  width: 100%;
+  min-height: $input-height;
+  padding: $spacing-sm $spacing-md;
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  resize: vertical;
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+
+  &:focus-visible {
+    border-color: $color-primary;
+    @include focus-ring;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: $color-danger-text;
+  }
+}

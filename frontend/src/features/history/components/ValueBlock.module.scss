@@ -1,0 +1,64 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.text {
+  @include text($font-size-code, $line-height-code);
+  width: 100%;
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width solid $color-border-subtle;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+  color: $color-text-secondary;
+  font-family: $font-family-mono;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.formatted {
+  width: 100%;
+  min-width: 0;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width solid $color-border-subtle;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+  overflow-wrap: anywhere;
+
+  // Recorded text keeps its own line breaks, as the agent wrote them.
+  p,
+  li {
+    white-space: pre-line;
+  }
+}
+
+.clipped {
+  max-height: calc(#{$line-height-code} * 8 + #{$spacing-lg});
+  overflow: hidden;
+}
+
+.toggle {
+  @include reset-button;
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  @include focus-visible-ring;
+  padding: $spacing-3xs $spacing-2xs;
+  border-radius: $radius-xs;
+  color: $color-primary;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.empty {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-placeholder;
+  font-style: italic;
+}

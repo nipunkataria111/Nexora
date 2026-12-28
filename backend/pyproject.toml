@@ -1,0 +1,122 @@
+[project]
+name = "nexus"
+version = "0.1.0"
+description = "NEXORA backend (FastAPI + Microsoft Agent Framework)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2,<3",
+  "pydantic-settings",
+  "sqlalchemy[asyncio]>=2,<3",
+  "asyncpg",
+  "alembic",
+  "psycopg[binary]",
+  "structlog",
+  "pyjwt[crypto]",
+  "httpx",
+  "tenacity",
+  "jsonschema",
+  "sse-starlette",
+  "agent-framework-core==1.26.0",
+  "agent-framework-orchestrations==1.4.2",
+  "agent-framework-openai==1.18.2",
+  "agent-framework-anthropic==1.0.0b261112",  # BETA release: pinned exactly on purpose
+  "agent-framework-ollama==1.0.0b261112",  # BETA release: pinned exactly on purpose (needs agent-framework-core>=1.24,<2)
+  "ollama>=0.6.3,<0.7",  # imported directly by the Ollama builder (egress transport injection)
+  "anthropic",
+  "httpx2",  # the Anthropic SDK 2.x speaks httpx2; our egress transport adapts it
+  "mcp>=2.2.0,<3",  # MCP SDK used by agent-framework's MCP client; tests/maf/test_mcp_*.py guard the behaviour we rely on
+  "azure-identity>=1.27.0",
+  "azure-keyvault-secrets>=4.12.0",
+  "pypdf>=7.2.0",
+  "python-multipart>=0.0.34",
+  "pyyaml>=6.0.4",
+  "azure-storage-blob>=12.20",
+  "langfuse>=3,<5",
+]
+
+[project.scripts]
+nexus = "nexus.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "pytest-cov", "hypothesis", "ruff", "mypy", "import-linter", "pip-audit", "bandit"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nexus"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+src = ["src", "tests"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S", "BLE", "UP"]
+[tool.ruff.lint.pycodestyle]
+max-line-length = 160  # the formatter wraps code at 130; long comments and docstrings may run further
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S608", "E501", "F811"]  # S608: test SQL; F811: imported pytest fixtures are re-declared as args
+"src/nexus/infrastructure/db/models/*" = ["E501"]
+"spikes/**" = ["S101", "S105", "S106", "E501"]
+"alembic/versions/*" = ["E501", "I001"]
+"scripts/**" = ["E501"]
+"tests/security/**" = ["S104"]  # 0.0.0.0 appears only as hostile INPUT the policy must reject
+"src/nexus/api/**" = ["B008"]  # FastAPI Depends() in defaults is the framework idiom
+
+# Architecture rules (python-migration-plan/06-architecture.md "Dependency rule"). Run: `lint-imports`.
+[tool.importlinter]
+root_package = "nexus"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "domain is pure: no other layer and no framework/IO library"
+type = "forbidden"
+source_modules = ["nexus.domain"]
+forbidden_modules = [
+    "nexus.application", "nexus.infrastructure", "nexus.api", "nexus.maf", "nexus.worker",
+    "agent_framework", "sqlalchemy", "fastapi", "httpx", "openai", "asyncpg",
+]
+
+[[tool.importlinter.contracts]]
+name = "core depends on nothing else in the project"
+type = "forbidden"
+source_modules = ["nexus.core"]
+forbidden_modules = ["nexus.domain", "nexus.application", "nexus.infrastructure", "nexus.api", "nexus.maf", "nexus.worker"]
+
+[[tool.importlinter.contracts]]
+name = "only nexus.maf imports Microsoft Agent Framework"
+type = "forbidden"
+source_modules = ["nexus.core", "nexus.domain", "nexus.application", "nexus.infrastructure", "nexus.api", "nexus.worker"]
+forbidden_modules = ["agent_framework"]
+allow_indirect_imports = true      # the worker reaches it only THROUGH nexus.maf, which is the point
+
+[[tool.importlinter.contracts]]
+name = "application does not reach into api, maf or worker"
+type = "forbidden"
+source_modules = ["nexus.application"]
+forbidden_modules = ["nexus.api", "nexus.maf", "nexus.worker"]
+
+[[tool.importlinter.contracts]]
+name = "api does not reach into maf or worker"
+type = "forbidden"
+source_modules = ["nexus.api"]
+forbidden_modules = ["nexus.maf", "nexus.worker"]
+
+[[tool.importlinter.contracts]]
+name = "infrastructure does not reach into api, maf or worker"
+type = "forbidden"
+source_modules = ["nexus.infrastructure"]
+forbidden_modules = ["nexus.api", "nexus.maf", "nexus.worker"]
+
+[[tool.importlinter.contracts]]
+name = "nothing imports the worker entry point except itself"
+type = "forbidden"
+source_modules = ["nexus.core", "nexus.domain", "nexus.application", "nexus.infrastructure", "nexus.api", "nexus.maf"]
+forbidden_modules = ["nexus.worker"]

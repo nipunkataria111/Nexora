@@ -1,0 +1,27 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.search {
+  width: $toolbar-search-width-compact;
+}
+
+.statusFilter {
+  width: $toolbar-status-filter-width-labelled;
+}
+
+.count {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  margin-left: auto;
+  color: $color-text-muted;
+}
+
+.results {
+  padding-top: $spacing-lg;
+}

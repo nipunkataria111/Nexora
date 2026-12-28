@@ -1,0 +1,222 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.runId {
+  font-family: $font-family-mono;
+  overflow-wrap: anywhere;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.state {
+  @include body-md;
+  padding: $spacing-4xl $spacing-xl;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.muted {
+  @include helper-text;
+}
+
+.failure {
+  @include body-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3xs;
+  padding: $spacing-md $spacing-lg;
+  border: $border-width solid $color-danger-border;
+  border-radius: $radius-md;
+  background: $color-danger-bg;
+  color: $color-danger-text;
+  overflow-wrap: anywhere;
+}
+
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-lg;
+  border: $border-width solid $color-border-subtle;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+}
+
+.outputHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-xs $spacing-md;
+}
+
+.outputActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-xs;
+  margin-left: auto;
+}
+
+.outputTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  margin: 0;
+  color: $color-text-primary;
+}
+
+.downloadError {
+  @include helper-text;
+  color: $color-danger-text;
+}
+
+.outputItems {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.outputText {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.outputLabel {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.stepsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expandActions {
+  display: flex;
+  gap: $spacing-2xs;
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runEvents {
+  border-top: $border-width solid $color-border-subtle;
+  padding-top: $spacing-lg;
+}
+
+.runEventsSummary {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  @include focus-visible-ring;
+  border-radius: $radius-xs;
+  color: $color-text-secondary;
+  cursor: pointer;
+}
+
+.count {
+  @include text($font-size-xs, $line-height-xs);
+  margin-left: $spacing-xs;
+  padding: $spacing-3xs $spacing-xs;
+  border-radius: $radius-full;
+  background: $color-surface-neutral;
+  color: $color-text-muted;
+}
+
+.runEventsBody {
+  padding-top: $spacing-md;
+}
+
+.request {
+  display: flex;
+  flex-direction: column;
+}
+
+.requestSummary {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    border-radius: $radius-sm;
+    box-shadow: $focus-ring;
+    outline: none;
+  }
+}
+
+.requestChevron {
+  flex-shrink: 0;
+  color: $color-text-muted;
+  transition: transform $transition-fast;
+
+  .request[open] & {
+    transform: rotate(90deg);
+  }
+}
+
+.requestBody {
+  margin-top: $spacing-sm;
+}
+
+.fileIcon {
+  flex-shrink: 0;
+  align-self: center;
+  color: $color-text-muted;
+}
+
+.fileName {
+  @include body-md;
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}

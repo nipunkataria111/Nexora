@@ -1,0 +1,69 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.search {
+  padding: $spacing-md $spacing-lg;
+  border-bottom: $border-width solid $color-border-subtle;
+}
+
+.state {
+  @include body-md;
+  padding: $spacing-4xl $spacing-lg;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.list {
+  max-height: $history-workflow-list-max-height;
+  margin: 0;
+  padding: $spacing-sm;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.item {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $spacing-3xs;
+  width: 100%;
+  padding: $spacing-md;
+  border: $border-width solid transparent;
+  border-radius: $radius-md;
+  text-align: left;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.selected {
+  border-color: $color-primary-border;
+  background: $color-primary-subtle;
+
+  &:hover {
+    background: $color-primary-subtle;
+  }
+}
+
+.itemHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.name {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  @include truncate;
+  color: $color-text-primary;
+}
+
+.description {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  @include truncate;
+  color: $color-text-muted;
+}

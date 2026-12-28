@@ -1,0 +1,15 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.designer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  min-width: 0;
+}
+
+.empty,
+.hint {
+  @include body-md;
+  color: $color-text-muted;
+}

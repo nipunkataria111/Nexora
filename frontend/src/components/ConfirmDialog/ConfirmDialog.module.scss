@@ -1,0 +1,7 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.message {
+  @include body-md;
+  color: $color-text-secondary;
+}

@@ -1,0 +1,137 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: $spacing-2xl;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(27, 79, 216, 0.09), transparent 52%), $color-page-bg;
+}
+
+.card {
+  display: flex;
+  width: min(100%, 440px);
+  flex-direction: column;
+  gap: $spacing-4xl;
+  padding: $spacing-5xl;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: 0 16px 48px rgba(16, 24, 40, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.brandMark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: $color-text-inverse;
+}
+
+.brandMark img {
+  width: 20px;
+  height: 20px;
+}
+
+.brandName {
+  color: $color-text-primary;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-brand;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.eyebrow {
+  @include text($font-size-xs, $line-height-xs, $font-weight-semibold);
+  color: $color-primary;
+  letter-spacing: $letter-spacing-caps;
+}
+
+.title {
+  @include heading-display;
+  color: $color-text-primary;
+}
+
+.subtitle,
+.hint {
+  @include body-md;
+  color: $color-text-secondary;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.actions button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.microsoftMark {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin-right: $spacing-xs;
+  flex: 0 0 18px;
+}
+
+.notice {
+  @include body-md;
+  padding: $spacing-lg;
+  background: $color-warning-bg;
+  border: $border-width solid $color-warning-border;
+  border-radius: $radius-md;
+  color: $color-warning-text;
+}
+
+.error {
+  @include helper-text;
+  color: $color-danger-text;
+}
+
+.tokenForm {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.link {
+  color: $color-primary;
+  text-decoration: underline;
+}
+
+.footer {
+  @include helper-text;
+  padding-top: $spacing-lg;
+  border-top: $border-width solid $color-border-subtle;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: $spacing-lg;
+  }
+
+  .card {
+    gap: $spacing-2xl;
+    padding: $spacing-2xl;
+  }
+}

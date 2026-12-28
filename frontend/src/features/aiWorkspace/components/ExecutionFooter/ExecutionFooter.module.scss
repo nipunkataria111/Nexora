@@ -1,0 +1,45 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-2xs;
+}
+
+.action {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-neutral;
+    color: $color-text-primary;
+  }
+}
+
+.active {
+  color: $color-primary;
+}
+
+.meta {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.flipped {
+  transform: scaleY(-1);
+}

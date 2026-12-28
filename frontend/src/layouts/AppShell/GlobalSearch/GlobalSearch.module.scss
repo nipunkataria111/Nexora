@@ -1,0 +1,44 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.search {
+  position: relative;
+  flex: 0 1 $global-search-width;
+  min-width: 0;
+  margin-left: $spacing-sm;
+}
+
+.label {
+  @include visually-hidden;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: $spacing-md;
+  transform: translateY(-50%);
+  color: $color-text-placeholder;
+  pointer-events: none;
+}
+
+.input {
+  @include text($font-size-sm, normal);
+  width: 100%;
+  height: $global-search-height;
+  padding: $spacing-sm $spacing-md $spacing-sm 36px;
+  background: $color-page-bg;
+  border: $border-width solid transparent;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+
+  &::placeholder {
+    color: $color-text-search-placeholder;
+  }
+
+  &:focus-visible {
+    outline: none;
+    background: $color-surface;
+    border-color: $color-primary;
+    box-shadow: $focus-ring;
+  }
+}

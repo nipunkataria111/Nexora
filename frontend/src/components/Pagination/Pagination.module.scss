@@ -1,0 +1,26 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding-top: $spacing-md;
+}
+
+.summary {
+  @include helper-text;
+}
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.position {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-tertiary;
+}

@@ -1,0 +1,42 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.formCard {
+  @include card-surface;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-lg $spacing-2xl;
+  padding: $spacing-xl;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.primaryActions {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.loadingCard {
+  @include card-surface;
+  padding: $spacing-4xl $spacing-xl;
+  text-align: center;
+}

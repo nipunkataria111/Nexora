@@ -1,0 +1,7 @@
+@use "../styles/tokens" as *;
+
+.unavailable {
+  max-width: $modal-width;
+  margin: 0 auto;
+  padding: $modal-offset-top $spacing-2xl;
+}

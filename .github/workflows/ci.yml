@@ -1,0 +1,24 @@
+# UNVERIFIED: never executed on GitHub (no remote/runner here). Database-backed tests are NOT run in CI yet (decision N-37).
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src
+      - run: uv run lint-imports
+      - run: uv run bandit -q -r src -b .bandit-baseline.json
+      - run: uv run pip-audit --skip-editable
+      # test_worker_bootstrap.py and test_seed_and_offline_migration.py pass through the migration guard, which rejects placeholder
+      # database targets by design: excluded here (decision N-37: how CI gets a guard-approved database)
+      - run: cp .env.example .env
+      - run: uv run pytest -q tests/unit tests/maf --ignore=tests/unit/test_worker_bootstrap.py --ignore=tests/unit/test_seed_and_offline_migration.py

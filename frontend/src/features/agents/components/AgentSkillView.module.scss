@@ -1,0 +1,13 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.statusCard {
+  @include card-surface;
+  padding: $spacing-4xl $spacing-xl;
+  text-align: center;
+}
+
+.notFound {
+  @include body-md;
+  color: $color-text-secondary;
+}

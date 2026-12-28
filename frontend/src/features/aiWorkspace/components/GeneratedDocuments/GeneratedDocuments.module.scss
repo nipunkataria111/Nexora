@@ -1,0 +1,105 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// Generated documents: a two-column grid of cards that falls back to one column when narrow.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  min-width: 0;
+  padding: $spacing-md $spacing-lg;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  @include text($font-size-md, $line-height-sm-plus, $font-weight-semibold);
+  color: $color-text-primary;
+}
+
+.titleText {
+  @include truncate;
+}
+
+.titleInput {
+  width: 100%;
+  padding: $spacing-3xs $spacing-xs;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-sm;
+  @include text($font-size-md, $line-height-sm-plus, $font-weight-semibold);
+  color: $color-text-primary;
+  @include focus-visible-ring;
+}
+
+.rename {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: $spacing-3xs;
+  border-radius: $radius-xs;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-xs;
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.open {
+  @include reset-button;
+  @include focus-visible-ring;
+  flex-shrink: 0;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-neutral;
+  }
+}

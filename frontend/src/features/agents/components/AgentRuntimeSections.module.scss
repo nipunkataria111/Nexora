@@ -1,0 +1,76 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.runtime {
+  @include card-surface;
+  padding: $spacing-xl;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-lg $spacing-2xl;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.panelHeader {
+  margin-bottom: $spacing-md;
+
+  h2,
+  h3 {
+    margin: 0 0 $spacing-xs;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+  }
+}
+
+.warnings {
+  margin: 0;
+  padding-left: $spacing-lg;
+  color: $color-text-secondary;
+}
+
+.divided {
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-border;
+}
+
+.disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.disclosureHint {
+  margin: $spacing-xs 0 0;
+  color: $color-text-secondary;
+}
+
+.limits {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-lg $spacing-2xl;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

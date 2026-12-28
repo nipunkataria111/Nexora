@@ -1,0 +1,36 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Figma 170:7103: a single 768px column of cards.
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  max-width: $project-form-max-width;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-lg;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.optionsError {
+  padding-bottom: $spacing-lg;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}

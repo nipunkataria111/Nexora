@@ -1,0 +1,45 @@
+@use "../../../styles/tokens" as *;
+
+// On <body> while the picture is drawn. html2canvas finds where text sits by measuring a small
+// image it places beside a word at the end of <body>. The app's reset makes images blocks, which
+// moves that image to its own line, so all text is drawn too low and the last line is cut off.
+.drawing > div:last-child > img {
+  display: inline;
+}
+
+// The page the PDF is drawn from: the output laid out at a fixed, paper-like width, out of sight.
+// Fixed width means the PDF looks the same whatever the size of the window it was made in.
+.sheet {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  width: 720px;
+  // Room under the last line: text can be drawn slightly lower than it is laid out, by an amount
+  // that differs between browsers, and the picture ends where the sheet does.
+  padding-bottom: $spacing-lg;
+  background: white;
+  pointer-events: none;
+
+  // A box that frames the output on screen is left off paper.
+  [data-print-unframed] {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  // Paper cannot scroll: wide tables and long code are laid out in full.
+  [tabindex] {
+    max-height: none;
+    overflow: visible;
+  }
+
+  // ...so table cells wrap instead of running off the page.
+  table th,
+  table td {
+    // Wide enough that a short word is not split in a narrow column.
+    min-width: 9ch;
+    padding-inline: $spacing-sm;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,111 @@
+@use "tokens" as *;
+
+// ---------- Typography ----------
+@mixin text($size, $line-height, $weight: $font-weight-regular) {
+  font-family: $font-family-primary;
+  font-size: $size;
+  line-height: $line-height;
+  font-weight: $weight;
+}
+
+@mixin heading-display {
+  @include text($font-size-display, $line-height-display, $font-weight-semibold);
+  letter-spacing: $letter-spacing-display;
+  color: $color-text-primary;
+}
+
+@mixin heading-dialog {
+  @include text($font-size-xl, $line-height-xl, $font-weight-semibold);
+  letter-spacing: $letter-spacing-title;
+  color: $color-text-primary;
+}
+
+@mixin label-caps {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  letter-spacing: $letter-spacing-caps;
+  text-transform: uppercase;
+}
+
+@mixin body-md {
+  @include text($font-size-md, $line-height-md);
+}
+
+@mixin helper-text {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+// ---------- Surfaces ----------
+@mixin card-surface {
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xs;
+}
+
+// ---------- Interaction ----------
+@mixin focus-ring {
+  outline: none;
+  box-shadow: $focus-ring;
+}
+
+@mixin focus-visible-ring {
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Stretches a link over its nearest positioned ancestor so the whole row/card is clickable.
+// The focus ring is drawn on the stretched area so keyboard users see the full target.
+@mixin stretched-link($radius: 0) {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: $radius;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    @include focus-ring;
+  }
+}
+
+@mixin reset-button {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ---------- Responsive ----------
+@mixin respond-below($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}

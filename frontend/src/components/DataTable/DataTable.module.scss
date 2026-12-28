@@ -1,0 +1,90 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.card {
+  @include card-surface;
+  overflow: hidden;
+}
+
+.embedded {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.caption {
+  @include visually-hidden;
+}
+
+.headerCell {
+  @include label-caps;
+  padding: $spacing-sm-plus $spacing-lg;
+  background: $color-surface-muted;
+  border-bottom: $border-width solid $color-border;
+  color: $color-text-muted;
+}
+
+.cell {
+  @include body-md;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: $border-width solid $color-border-subtle;
+  color: $color-text-secondary;
+  vertical-align: middle;
+}
+
+.row:last-child .cell {
+  border-bottom: none;
+}
+
+.align-start {
+  text-align: left;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.align-end {
+  text-align: right;
+}
+
+.statusCell {
+  @include body-md;
+  padding: $spacing-4xl $spacing-lg;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.sortButton {
+  @include reset-button;
+  @include label-caps;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  border-radius: $radius-xs;
+  @include focus-visible-ring;
+
+  &:hover {
+    color: $color-text-secondary;
+  }
+}
+
+.sortIcon {
+  opacity: 0.4;
+  transition: transform $transition-fast;
+}
+
+.sortIconActive {
+  opacity: 1;
+  color: $color-primary;
+}
+
+.sortIconAscending {
+  transform: rotate(180deg);
+}

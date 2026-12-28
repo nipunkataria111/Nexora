@@ -1,0 +1,47 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.iconButton {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: $border-width solid transparent;
+  transition: background-color $transition-fast;
+  @include focus-visible-ring;
+
+  &:hover:not(:disabled) {
+    background: $color-surface-muted;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.table-action {
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-md;
+  color: $color-text-tertiary;
+}
+
+// Square icon-only row action (Figma 169:364: 6px padding, 6px radius).
+.compact {
+  padding: $spacing-xs;
+  border-radius: $radius-sm;
+  color: $color-text-tertiary;
+}
+
+.dismiss {
+  padding: $spacing-xs;
+  border-radius: $radius-md;
+  color: $color-text-muted;
+}
+
+.inline {
+  width: $spacing-3xl;
+  height: $spacing-3xl;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+}

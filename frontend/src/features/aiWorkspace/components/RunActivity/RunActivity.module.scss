@@ -1,0 +1,331 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-top: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface-muted;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.title {
+  @include label-caps;
+  color: $color-text-tertiary;
+}
+
+.runStatus,
+.muted,
+.empty {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  margin: 0;
+}
+
+.note {
+  font-size: $font-size-xs;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2xs $spacing-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+
+  li + li::before {
+    content: "·";
+    margin-right: $spacing-sm;
+  }
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin: 0;
+  font-size: $font-size-sm;
+
+  dd {
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+.field {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: $spacing-sm;
+
+  // Tool calls carry their own "Tool Call:" label on each line.
+  &:has(> .visuallyHidden) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  > dt,
+  .fieldLabel {
+    color: $color-text-tertiary;
+    font-weight: 600;
+  }
+}
+
+.visuallyHidden {
+  @include visually-hidden;
+}
+
+.label {
+  display: block;
+  margin-top: $spacing-xs;
+  color: $color-text-tertiary;
+  font-size: $font-size-2xs;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.toolDetails {
+  > summary {
+    cursor: pointer;
+  }
+}
+
+.outputBody {
+  max-height: 360px;
+  margin-top: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  overflow: auto;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  border: $border-width solid $color-border-subtle;
+}
+
+.agents,
+.skills,
+.toolCalls,
+.timeline ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agents {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.agent {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width solid $color-border-subtle;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.agentHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.agentName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  padding: $spacing-3xs $spacing-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-2xs;
+}
+
+.running {
+  background: $color-primary-subtle;
+  color: $color-info-text;
+}
+
+.completed {
+  background: $color-success-bg;
+  color: $color-success-text;
+}
+
+.failed {
+  background: $color-danger-bg;
+  color: $color-danger-text;
+}
+
+.failure {
+  margin: 0;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2xs;
+}
+
+.skill {
+  padding: $spacing-3xs $spacing-sm;
+  border: $border-width solid $color-primary-border;
+  border-radius: $radius-full;
+  color: $color-info-text;
+  font-size: $font-size-2xs;
+}
+
+.toolCalls {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+}
+
+.toolCall {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+
+  code {
+    padding: 0 $spacing-2xs;
+    border-radius: $radius-xs;
+    background: $color-step-tool-bg;
+    color: $color-step-tool-text;
+    font-size: $font-size-code;
+  }
+}
+
+.output,
+.timeline {
+  font-size: $font-size-sm;
+
+  summary {
+    cursor: pointer;
+    color: $color-text-tertiary;
+  }
+}
+
+.timeline ol {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  margin-top: $spacing-xs;
+}
+
+.completedIcon {
+  color: $color-success-icon;
+}
+
+.failedIcon {
+  color: $color-danger-text;
+}
+
+.runningIcon {
+  color: $color-primary;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// A person's part in an agent's work: what it waits on (right under the agent) and what was told.
+.humanRequest {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width solid $color-warning-border;
+  border-radius: $radius-md;
+  background: $color-warning-bg;
+  font-size: $font-size-sm;
+}
+
+.humanRequestFlag {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  margin: 0;
+  color: $color-warning-text;
+  font-size: $font-size-xs;
+  font-weight: 600;
+}
+
+.humanRequestText,
+.questionContext {
+  margin: 0;
+}
+
+// What the agent wants: the line the person must not miss.
+.humanRequestText {
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  font-weight: 600;
+}
+
+.question {
+  margin: 0;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+}
+
+.questionContext {
+  color: $color-text-secondary;
+}
+
+.approved {
+  color: $color-success-text;
+  font-weight: 600;
+}
+
+.rejected {
+  color: $color-danger-text;
+  font-weight: 600;
+}
+
+.askedQuestion {
+  display: block;
+}
+
+.answer {
+  display: block;
+  white-space: pre-wrap;
+}
+
+.questionIntro {
+  margin: 0;
+  color: $color-text-secondary;
+}

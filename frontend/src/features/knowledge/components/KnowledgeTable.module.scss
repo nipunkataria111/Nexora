@@ -1,0 +1,122 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Separate borders and no `overflow: hidden`, so a row's download menu can hang over the edge.
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+
+  th,
+  td {
+    @include body-md;
+    padding: $spacing-sm-plus $spacing-lg;
+    border-bottom: $border-width solid $color-border-subtle;
+    color: $color-text-secondary;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+
+  tbody th {
+    font-weight: inherit;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: none;
+  }
+
+  thead th {
+    @include label-caps;
+    background: $color-surface-muted;
+    border-bottom-color: $color-border;
+    color: $color-text-muted;
+  }
+
+  @include respond-below($breakpoint-tablet) {
+    display: block;
+
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+    }
+
+    tr {
+      padding: $spacing-sm 0;
+      border-bottom: $border-width solid $color-border-subtle;
+    }
+
+    tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody th,
+    td {
+      padding: $spacing-2xs $spacing-lg;
+      border-bottom: none;
+    }
+  }
+}
+
+.caption {
+  @include visually-hidden;
+}
+
+.head {
+  @include respond-below($breakpoint-tablet) {
+    @include visually-hidden;
+  }
+}
+
+.workflowColumn {
+  width: 18%;
+}
+
+.approvedColumn {
+  width: 16%;
+}
+
+.actionsColumn {
+  width: 15rem;
+}
+
+.document {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+}
+
+// Centred on the title's first line, however far the text below it runs.
+.documentIcon {
+  margin-top: calc((#{$line-height-md} - #{$icon-size-md}) / 2);
+  color: $color-text-muted;
+}
+
+// Lets the preview truncate inside the flex row.
+.documentText {
+  flex: 1;
+  min-width: 0;
+}
+
+.preview {
+  @include helper-text;
+  @include truncate;
+  display: block;
+
+  @include respond-below($breakpoint-tablet) {
+    white-space: normal;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}

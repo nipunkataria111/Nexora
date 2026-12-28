@@ -1,0 +1,70 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Runs, Approved scope and Last run are dropped from the design's columns; Workflow takes their space.
+.statusColumn {
+  width: 14.8%;
+}
+
+.actionsColumn {
+  width: $workflow-actions-column-width;
+}
+
+.linkedRow {
+  position: relative;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.workflowCell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workflowName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  @include stretched-link;
+  align-self: flex-start;
+  color: $color-text-primary;
+  text-decoration: none;
+
+  .linkedRow:hover & {
+    color: $color-primary;
+  }
+}
+
+.workflowDescription {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  @include truncate;
+  color: $color-text-muted;
+}
+
+// Sits above the stretched row link so each action keeps its own click target.
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3xs;
+}
+
+.actionLink {
+  display: inline-flex;
+  padding: $spacing-xs;
+  border-radius: $radius-sm;
+  color: $color-text-tertiary;
+  transition: background-color $transition-fast;
+  @include focus-visible-ring;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.deleteAction {
+  color: $color-danger-text;
+}

@@ -1,0 +1,29 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: $history-workflow-column-width minmax(0, 1fr);
+  gap: $spacing-xl;
+  align-items: start;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.workflowColumn,
+.detailColumn {
+  min-width: 0;
+}
+
+.detailColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.hint {
+  @include body-md;
+  color: $color-text-muted;
+}

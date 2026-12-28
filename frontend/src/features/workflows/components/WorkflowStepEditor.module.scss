@@ -1,0 +1,95 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.editor {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: $spacing-xl;
+  width: $workflow-step-editor-width;
+  padding: $spacing-lg;
+
+  @include respond-below($breakpoint-tablet) {
+    width: 100%;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  & + & {
+    padding-top: $spacing-lg;
+    border-top: $border-width solid $color-border-subtle;
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.sectionTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.stepActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.addRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: $spacing-sm;
+}
+
+.hint {
+  @include helper-text;
+}
+
+// "Reads from": the earlier steps whose replies the selected agent step receives.
+.readsFrom {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.readsFromLegend {
+  // Same as a form field's label.
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  padding: 0 0 $spacing-xs;
+  color: $color-text-secondary;
+}
+
+// Concurrent workflows: the agents that run the selected step at the same time.
+.parallelActions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width dashed $color-text-placeholder;
+  border-radius: $radius-md;
+}
+
+.parallelAgent {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.parallelRun {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}

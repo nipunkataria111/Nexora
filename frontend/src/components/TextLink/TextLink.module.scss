@@ -1,0 +1,17 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.link {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  border-radius: $radius-xs;
+  color: $color-primary;
+  text-decoration: none;
+  @include focus-visible-ring;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

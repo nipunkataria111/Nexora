@@ -1,0 +1,59 @@
+@use "../../styles/tokens" as *;
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: $color-page-bg;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex-shrink: 0;
+  height: $topbar-height;
+  padding: 0 $spacing-xl;
+  background: $color-surface;
+  border-bottom: $border-width solid $color-border;
+}
+
+// Where a page puts controls beside the project switcher; empty (and so invisible) unless it does.
+.topBarSlot {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  flex: 1;
+  padding: $spacing-xl $spacing-4xl $spacing-3xl;
+}
+
+// A page that manages its own scrolling (the AI Workspace): the shell is exactly the viewport and
+// the page fills the area under the top bar with no padding.
+.fullBleed {
+  height: 100vh;
+  overflow: hidden;
+  // Keeps absolutely positioned descendants (e.g. visually-hidden text) inside the clipped shell
+  // so they can never make the document itself scroll.
+  position: relative;
+
+  .mainColumn {
+    min-height: 0;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+  }
+}

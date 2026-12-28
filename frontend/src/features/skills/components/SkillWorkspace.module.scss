@@ -1,0 +1,227 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Two equal cards that fill the remaining viewport height.
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-md;
+  height: calc(100vh - #{$skill-editor-viewport-offset});
+  min-height: $skill-editor-min-height;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+}
+
+.editorCard,
+.previewCard {
+  @include card-surface;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editorCard {
+  @include respond-below($breakpoint-tablet) {
+    height: $skill-editor-min-height;
+  }
+}
+
+.previewCard {
+  flex-direction: column;
+}
+
+// ---------- Files pane ----------
+.filesPane {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: $skill-files-pane-width;
+  border-right: $border-width solid $color-border;
+}
+
+.filesLabel {
+  @include text($font-size-2xs, $line-height-2xs, $font-weight-medium);
+  padding: $spacing-md $spacing-md $spacing-xs;
+  letter-spacing: $letter-spacing-section;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.fileList {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-3xs;
+  padding: 0 $spacing-xs;
+  overflow-y: auto;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+}
+
+.fileButton {
+  @include reset-button;
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: $spacing-xs;
+  min-width: 0;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+  color: $color-text-secondary;
+  @include focus-visible-ring;
+
+  &:hover:not(.fileButtonActive) {
+    background: $color-surface-muted;
+  }
+}
+
+.fileButtonActive {
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.fileName {
+  @include truncate;
+  flex: 1;
+  text-align: left;
+}
+
+.lockIcon {
+  color: $color-text-placeholder;
+}
+
+.fileActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-3xs;
+  padding: $spacing-sm $spacing-xs;
+  border-top: $border-width solid $color-border;
+}
+
+// ---------- Code pane ----------
+.codePane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.codeTabs {
+  display: flex;
+  border-bottom: $border-width solid $color-border;
+}
+
+.codeTab {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  margin-bottom: -$border-width;
+  padding: $spacing-sm $spacing-md;
+  border-bottom: $border-width-indicator solid $color-primary;
+  color: $color-primary;
+}
+
+.codeMeta {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  display: flex;
+  justify-content: space-between;
+  padding: $spacing-xs $spacing-md;
+  color: $color-text-muted;
+}
+
+.codeFileName {
+  font-family: $font-family-mono;
+  color: $color-text-secondary;
+}
+
+.lineCount {
+  font-size: $font-size-2xs;
+}
+
+.codeBody {
+  flex: 1;
+  min-height: 0;
+  padding: 0 $spacing-sm $spacing-sm;
+}
+
+.noFile {
+  @include helper-text;
+  padding: $spacing-xl;
+}
+
+// ---------- Preview pane ----------
+.previewHeader {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  padding: $spacing-md $spacing-lg;
+  border-bottom: $border-width solid $color-border;
+  color: $color-text-primary;
+}
+
+.previewBody {
+  flex: 1;
+  min-height: 0;
+  padding: $spacing-md $spacing-lg $spacing-lg;
+  overflow-y: auto;
+}
+
+.plainPreview {
+  margin: 0;
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  line-height: $line-height-code;
+  white-space: pre-wrap;
+  color: $color-text-primary;
+}
+
+// ---------- Test bar ----------
+.testBar {
+  flex-shrink: 0;
+  border-top: $border-width solid $color-border;
+}
+
+.testBarRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-lg;
+}
+
+.testToggle {
+  @include reset-button;
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  border-radius: $radius-xs;
+  color: $color-text-primary;
+  @include focus-visible-ring;
+}
+
+.toggleChevron {
+  color: $color-text-muted;
+  transition: transform $transition-fast;
+}
+
+.toggleChevronOpen {
+  transform: rotate(90deg);
+}
+
+.runButton {
+  margin-left: auto;
+}
+
+.testOutput {
+  max-height: $test-output-max-height;
+  padding: 0 $spacing-lg $spacing-md;
+  overflow-y: auto;
+}
+
+.testHint {
+  @include helper-text;
+}

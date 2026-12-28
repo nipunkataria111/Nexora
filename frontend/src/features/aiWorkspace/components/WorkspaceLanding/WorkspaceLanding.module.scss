@@ -1,0 +1,72 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// One centred column: the greeting and the chat box sit in the middle of the viewport.
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xl;
+  justify-content: center;
+  width: min(100%, #{$ai-chat-column-width});
+  min-height: calc(100vh - #{$ai-workspace-viewport-offset});
+  margin: 0 auto;
+}
+
+.pageTitle {
+  @include visually-hidden;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  text-align: center;
+  animation: rise $transition-base;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY($spacing-sm);
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $spacing-5xl;
+  height: $spacing-5xl;
+  margin-bottom: $spacing-sm;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xs;
+  color: $color-primary;
+}
+
+.greeting {
+  @include heading-display;
+}
+
+.invitation {
+  @include text($font-size-lg, $line-height-lg);
+  color: $color-text-muted;
+}
+
+.dock {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.hint {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  text-align: center;
+  color: $color-text-muted;
+}

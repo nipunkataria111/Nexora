@@ -1,0 +1,90 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.statusColumn {
+  width: 20%;
+}
+
+.startedColumn {
+  width: 26%;
+}
+
+.durationColumn {
+  width: 16%;
+}
+
+.actionColumn {
+  width: $history-action-column-width;
+}
+
+.state {
+  @include body-md;
+  padding: $spacing-4xl $spacing-xl;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.row {
+  position: relative;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.selectedRow {
+  background: $color-primary-subtle;
+  box-shadow: inset $border-width-indicator 0 0 $color-primary;
+
+  &:hover {
+    background: $color-primary-subtle;
+  }
+}
+
+// The whole row is the click target: the button is stretched over it.
+.viewButton {
+  @include stretched-link($radius-md);
+}
+
+.actionCell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $spacing-xs;
+}
+
+// Above the stretched "View details" link, so it is clicked instead of opening the journal.
+.resumeButton {
+  position: relative;
+  z-index: 1;
+}
+
+.notice {
+  padding: $spacing-md $spacing-xl;
+}
+
+.loadOlder {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-md $spacing-xl;
+  border-top: $border-width solid $color-border;
+}
+
+.statusCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-3xs;
+  min-width: 0;
+}
+
+.secondary {
+  @include text($font-size-xs, $line-height-xs);
+  color: $color-text-muted;
+}
+
+.truncate {
+  @include truncate;
+  max-width: 100%;
+}

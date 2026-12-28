@@ -1,0 +1,72 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.sequence {
+  @include text($font-size-xs, $line-height-xs);
+  color: $color-text-placeholder;
+  font-family: $font-family-mono;
+}
+
+.type {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.time {
+  @include text($font-size-xs, $line-height-xs);
+  margin-left: auto;
+  color: $color-text-muted;
+}
+
+.data {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  margin: 0;
+  padding-left: $spacing-lg;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3xs;
+  min-width: 0;
+}
+
+.key {
+  @include text($font-size-xs, $line-height-xs);
+  color: $color-text-muted;
+  font-family: $font-family-mono;
+}
+
+.value {
+  margin: 0;
+  min-width: 0;
+}
+
+.empty {
+  @include helper-text;
+}

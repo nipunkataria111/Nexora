@@ -1,0 +1,261 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.card {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+}
+
+.headerIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: $radius-md;
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.headerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  @include text($font-size-lg, $line-height-md, $font-weight-semibold);
+  margin: 0;
+  color: $color-text-primary;
+}
+
+.subtitle {
+  @include text($font-size-sm, $line-height-md);
+  margin: 0;
+  color: $color-text-secondary;
+}
+
+.count {
+  @include text($font-size-sm, $line-height-md, $font-weight-semibold);
+  flex-shrink: 0;
+  color: $color-text-secondary;
+}
+
+.documents,
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border: $border-width solid $color-border-subtle;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+}
+
+.documentHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.fileIcon {
+  flex-shrink: 0;
+  color: $color-text-tertiary;
+}
+
+.fileName {
+  @include text($font-size-md, $line-height-md, $font-weight-semibold);
+  @include truncate;
+  min-width: 0;
+  color: $color-text-primary;
+}
+
+.fileSize {
+  flex-shrink: 0;
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+}
+
+.badge {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: $spacing-3xs $spacing-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-2xs;
+  font-weight: $font-weight-semibold;
+}
+
+.uploading,
+.processing {
+  background: $color-primary-subtle;
+  color: $color-info-text;
+}
+
+.queued {
+  background: $color-surface-neutral;
+  color: $color-text-secondary;
+}
+
+.ready {
+  background: $color-success-bg;
+  color: $color-success-text;
+}
+
+.failed {
+  background: $color-danger-bg;
+  color: $color-danger-text;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.track {
+  appearance: none;
+  display: block;
+  flex: 1;
+  height: $progress-bar-height-lg;
+  overflow: hidden;
+  border: none;
+  border-radius: $radius-full;
+  background: $color-surface-neutral;
+
+  &::-webkit-progress-bar {
+    background: $color-surface-neutral;
+  }
+
+  &::-webkit-progress-value {
+    border-radius: $radius-full;
+    background: $color-primary;
+    transition: width 0.3s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &::-moz-progress-bar {
+    border-radius: $radius-full;
+    background: $color-primary;
+  }
+}
+
+.trackFailed {
+  &::-webkit-progress-value {
+    background: $color-danger-text;
+  }
+
+  &::-moz-progress-bar {
+    background: $color-danger-text;
+  }
+}
+
+.percent {
+  flex-shrink: 0;
+  min-width: 3ch;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.activity {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2xs $spacing-md;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+
+  // The step states reuse the badge colours for text only.
+  &.done,
+  &.active,
+  &.waiting,
+  &.failed {
+    background: none;
+  }
+
+  &.done {
+    color: $color-success-text;
+  }
+
+  &.active {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+
+  &.failed {
+    color: $color-danger-text;
+  }
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $icon-size-lg;
+  height: $icon-size-lg;
+  border: $border-width solid currentColor;
+  border-radius: $radius-full;
+
+  .waiting & {
+    border-color: $color-border;
+  }
+}
+
+.stepLabel {
+  white-space: nowrap;
+}
+
+.spinner {
+  animation: document-spin 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes document-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.visuallyHidden {
+  @include visually-hidden;
+}

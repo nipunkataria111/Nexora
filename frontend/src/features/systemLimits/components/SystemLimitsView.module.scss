@@ -1,0 +1,45 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.view {
+  display: grid;
+  gap: $spacing-2xl;
+}
+
+.form {
+  @include card-surface;
+  display: grid;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-lg $spacing-2xl;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.notice,
+.warnings {
+  margin: 0;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  border: 1px solid $color-warning-border;
+  background: $color-warning-bg;
+  color: $color-warning-text;
+}
+
+.warnings {
+  display: grid;
+  gap: $spacing-xs;
+  list-style: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

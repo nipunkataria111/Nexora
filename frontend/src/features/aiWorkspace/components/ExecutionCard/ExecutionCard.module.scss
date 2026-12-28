@@ -1,0 +1,182 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// A workflow run in the conversation: a heading line over a bordered card whose one-line summary
+// opens into every step.
+.execution {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding-left: $chat-avatar-gutter;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.card {
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.problemCard {
+  border-color: $color-warning-border;
+}
+
+.summary {
+  @include reset-button;
+  @include focus-visible-ring;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.summaryText {
+  flex: 1;
+  min-width: 0;
+  @include text($font-size-md, $line-height-sm-plus, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.toggle {
+  flex-shrink: 0;
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.body {
+  border-top: $border-width solid $color-border;
+  padding: $spacing-md $spacing-lg;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+}
+
+.marker {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: $spacing-2xs;
+}
+
+.stepBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepTitle {
+  @include text($font-size-md, $line-height-sm-plus);
+  color: $color-text-secondary;
+  overflow-wrap: anywhere;
+
+  strong {
+    color: $color-text-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.stepMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+  padding-top: $spacing-2xs;
+}
+
+.model {
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  color: $color-text-secondary;
+}
+
+.metrics {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.problem,
+.limitation,
+.note {
+  padding-top: $spacing-2xs;
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+  overflow-wrap: anywhere;
+}
+
+.problem {
+  color: $color-danger-text;
+}
+
+.limitation {
+  color: $color-warning-text;
+}
+
+.activity {
+  padding-top: $spacing-md;
+
+  > summary {
+    cursor: pointer;
+    @include text($font-size-sm, $line-height-xs-relaxed);
+    color: $color-text-tertiary;
+  }
+}
+
+@include respond-below($breakpoint-tablet) {
+  .execution {
+    padding-left: 0;
+  }
+}
+
+.logs {
+  @include reset-button;
+  @include focus-visible-ring;
+  margin-top: $spacing-xs;
+  padding: 0;
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-primary;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.cancel {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: $spacing-md;
+}

@@ -1,0 +1,36 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+// Figma 170:7193: email (flexible) / role (220px) / Remove (112px), 12px gaps.
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) $member-role-column-width $member-action-column-width;
+  gap: $spacing-md;
+  align-items: start;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Lines the button up with the inputs, below the field labels.
+.removeButton {
+  justify-self: start;
+  margin-top: $spacing-2xl + $spacing-3xs;
+}
+
+.note {
+  @include helper-text;
+}

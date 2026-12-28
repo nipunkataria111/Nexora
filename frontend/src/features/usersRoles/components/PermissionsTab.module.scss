@@ -1,0 +1,20 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.code {
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  @include helper-text;
+  padding: $spacing-4xl 0;
+  text-align: center;
+}

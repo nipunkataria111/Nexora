@@ -1,0 +1,14 @@
+@use "../../../styles/tokens" as *;
+
+// Sits above a stretched row link so each action keeps its own click target.
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3xs;
+}
+
+.deleteAction {
+  color: $color-danger-text;
+}

@@ -1,0 +1,89 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.scroller {
+  overflow: auto;
+  background-color: $color-canvas-bg;
+  background-image: radial-gradient($color-canvas-dot $border-width, transparent $border-width);
+  background-size: $workflow-canvas-dot-spacing $workflow-canvas-dot-spacing;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+// The cards' offsets (and so the arrows) are measured against this box.
+.canvas {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-5xl;
+  width: max-content;
+  min-width: 100%;
+  padding: $spacing-xl;
+}
+
+.connectors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.connector {
+  fill: none;
+  stroke: $color-text-placeholder;
+  stroke-width: $border-width-indicator;
+}
+
+.arrowHead {
+  fill: $color-text-placeholder;
+}
+
+.column {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  @include reset-button;
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  width: $workflow-node-width;
+  min-height: $workflow-node-min-height;
+  padding: $spacing-md;
+  text-align: left;
+  cursor: pointer;
+  @include focus-visible-ring;
+
+  &[draggable="true"] {
+    cursor: grab;
+  }
+}
+
+.cardSelected {
+  border-color: $color-primary;
+  box-shadow: $focus-ring;
+}
+
+.name {
+  @include text($font-size-md, $line-height-md, $font-weight-semibold);
+  display: flex;
+  gap: $spacing-xs;
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.position {
+  color: $color-text-muted;
+}
+
+.note {
+  @include helper-text;
+  overflow-wrap: anywhere;
+}

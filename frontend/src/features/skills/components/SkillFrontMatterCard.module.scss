@@ -1,0 +1,44 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.card {
+  padding: $spacing-md;
+  background: $color-surface-muted;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.label {
+  @include text($font-size-2xs, $line-height-2xs, $font-weight-medium);
+  padding-bottom: $spacing-xs;
+  letter-spacing: $letter-spacing-caps;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: $spacing-5xl * 2 minmax(0, 1fr);
+  gap: $spacing-md;
+}
+
+.key {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.value {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  @include helper-text;
+}

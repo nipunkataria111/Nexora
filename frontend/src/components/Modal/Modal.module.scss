@@ -1,0 +1,143 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-overlay;
+  display: flex;
+}
+
+.backdrop-dialog {
+  align-items: flex-start;
+  justify-content: center;
+  padding: $modal-offset-top $spacing-lg $spacing-2xl;
+  overflow-y: auto;
+  background: $color-overlay;
+  backdrop-filter: blur(1px);
+}
+
+// The drawer design keeps the page undimmed behind the panel.
+.backdrop-drawer {
+  justify-content: flex-end;
+}
+
+.dismissArea {
+  position: fixed;
+  inset: 0;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  box-shadow: $shadow-overlay;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.panel-dialog {
+  width: 100%;
+  max-width: $modal-width;
+  max-height: calc(100vh - #{$modal-offset-top} - #{$spacing-2xl});
+  border-radius: $radius-lg;
+}
+
+.panelSmall {
+  max-width: $modal-width-sm;
+}
+
+.panelLarge {
+  max-width: $modal-width-lg;
+}
+
+.panel-drawer {
+  width: 100%;
+  max-width: $drawer-width;
+  height: 100%;
+  border-width: 0 0 0 $border-width;
+}
+
+// A resizable panel can be narrow: nothing in it may force it wider.
+.panelResizable {
+  min-width: 0;
+
+  .title {
+    overflow-wrap: anywhere;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  border-bottom: $border-width solid $color-border;
+}
+
+.panel-dialog .header {
+  padding: $spacing-xl $spacing-2xl $spacing-lg;
+}
+
+.panel-drawer .header {
+  padding: $spacing-lg $spacing-2xl;
+}
+
+.heading {
+  min-width: 0;
+}
+
+.title {
+  .panel-dialog & {
+    @include heading-dialog;
+  }
+
+  .panel-drawer & {
+    @include text($font-size-lg, $line-height-lg, $font-weight-medium);
+    color: $color-text-primary;
+  }
+}
+
+.subtitle {
+  padding-top: $spacing-3xs;
+
+  .panel-dialog & {
+    @include helper-text;
+  }
+
+  .panel-drawer & {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: $spacing-xl $spacing-2xl;
+  overflow-y: auto;
+}
+
+.footer {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding: $spacing-lg $spacing-2xl;
+  background: $color-surface-muted;
+  border-top: $border-width solid $color-border;
+
+  .panel-dialog & {
+    border-radius: 0 0 $radius-lg $radius-lg;
+  }
+}
+
+.footerStart {
+  display: flex;
+  margin-right: auto;
+}

@@ -1,0 +1,86 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Left accent bar colour per step type (Figma 169:2604).
+$step-type-accents: (
+  "trigger": $color-text-muted,
+  "agent": $color-primary,
+  "tool": $color-step-tool-text,
+  "approval": $color-warning-text,
+  "condition": $color-step-condition-text,
+  "integration": $color-success-text,
+  "end": $color-text-muted,
+);
+
+.card {
+  @include reset-button;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: $workflow-node-width;
+  min-height: $workflow-node-min-height;
+  padding: $spacing-sm-plus $spacing-md;
+  overflow: hidden;
+  background: $color-surface;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+  text-align: left;
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast;
+}
+
+.accent {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: $workflow-node-accent-width;
+}
+
+@each $step-type, $accent-color in $step-type-accents {
+  .type-#{$step-type} .accent {
+    background: $accent-color;
+  }
+}
+
+.title {
+  @include text($font-size-sm, $line-height-xs, $font-weight-medium);
+  @include truncate;
+  max-width: 100%;
+  padding-top: $spacing-xs;
+  color: $color-text-primary;
+}
+
+.subtitle {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  @include truncate;
+  max-width: 100%;
+  color: $color-text-muted;
+}
+
+.runState {
+  padding-top: $spacing-xs;
+}
+
+.running {
+  border-color: $color-primary;
+}
+
+.selectable {
+  cursor: pointer;
+  @include focus-visible-ring;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.selected {
+  border-color: $color-primary;
+  box-shadow: $focus-ring;
+}
+
+.hasIssue {
+  border-color: $color-danger-text;
+}

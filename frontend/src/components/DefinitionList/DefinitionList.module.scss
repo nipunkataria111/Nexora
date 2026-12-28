@@ -1,0 +1,38 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: $spacing-lg;
+}
+
+.twoColumns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: $spacing-4xl;
+}
+
+.threeColumns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: $spacing-4xl;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.item {
+  min-width: 0;
+}
+
+.term {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+.description {
+  @include text($font-size-sm-plus, $line-height-sm-plus, $font-weight-medium);
+  padding-top: $spacing-3xs;
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,44 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// A message from the person (Figma 316:303): right-aligned blue bubble.
+.row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: $chat-user-bubble-max-width;
+  padding: $spacing-sm-plus $spacing-lg;
+  background: $color-primary;
+  border-radius: $radius-lg;
+  color: $color-text-inverse;
+}
+
+.text {
+  @include text($font-size-md, $line-height-md-relaxed);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  padding-top: $spacing-xs;
+}
+
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  max-width: 100%;
+  padding: $spacing-3xs $spacing-xs;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-xs;
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+}
+
+.fileName {
+  @include truncate;
+}

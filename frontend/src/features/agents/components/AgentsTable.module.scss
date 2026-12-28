@@ -1,0 +1,53 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+// Column proportions from the design (1121px table: 468 / 204 / 311 / 136).
+.agentColumn {
+  width: 41.8%;
+}
+
+.modelColumn {
+  width: 18.2%;
+}
+
+.skillColumn {
+  width: 27.8%;
+}
+
+.statusColumn {
+  width: 12.2%;
+}
+
+.linkedRow {
+  position: relative;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+}
+
+.agentCell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.agentName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  @include stretched-link;
+  align-self: flex-start;
+  color: $color-text-primary;
+  text-decoration: none;
+
+  .linkedRow:hover & {
+    color: $color-primary;
+  }
+}
+
+.agentDescription {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  @include truncate;
+  max-width: $table-description-max-width;
+  color: $color-text-muted;
+}

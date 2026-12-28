@@ -1,0 +1,124 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+// The phases read as one arrow-shaped step flow: each one points to the next and the next one is
+// notched to receive it. The first has a flat left edge.
+$notch: 12px;
+$overlap: 4px;
+
+.chips {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+
+  > li {
+    --notch: #{$notch};
+    flex-shrink: 0;
+    margin-left: -($notch - $overlap);
+  }
+
+  > li:first-child {
+    --notch: 0px;
+    margin-left: 0;
+  }
+}
+
+.chip {
+  // The arrow outline (::after) and its fill (::before) are cut to shape, not the button itself,
+  // so the focus ring is not clipped. The colours come from these two properties.
+  --chip-fill: #{$color-surface};
+  --chip-edge: #{$color-border-input};
+
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  position: relative;
+  isolation: isolate;
+  padding: $spacing-xs $spacing-md $spacing-xs calc(var(--notch) + #{$spacing-md});
+  padding-right: calc(#{$notch} + #{$spacing-sm});
+  background: transparent;
+  border: 0;
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    clip-path: polygon(
+      0 0,
+      calc(100% - #{$notch}) 0,
+      100% 50%,
+      calc(100% - #{$notch}) 100%,
+      0 100%,
+      var(--notch) 50%
+    );
+  }
+
+  &::after {
+    inset: 0;
+    z-index: -2;
+    background: var(--chip-edge);
+  }
+
+  &::before {
+    inset: $border-width;
+    z-index: -1;
+    background: var(--chip-fill);
+  }
+
+  // The first phase has no notch to receive a previous one.
+  li:first-child > &::before,
+  li:first-child > &::after {
+    clip-path: polygon(
+      0 0,
+      calc(100% - #{$notch}) 0,
+      100% 50%,
+      calc(100% - #{$notch}) 100%,
+      0 100%
+    );
+  }
+
+  &:hover:not(:disabled) {
+    --chip-fill: #{$color-surface-muted};
+  }
+
+  &:focus-visible {
+    @include focus-visible-ring;
+  }
+
+  // A phase this person is not let into: greyed out and not clickable.
+  &:disabled {
+    --chip-fill: #{$color-surface-neutral};
+    --chip-edge: #{$color-border};
+    color: $color-text-placeholder;
+    cursor: not-allowed;
+  }
+}
+
+// The chosen phase stands out a little more: a stronger fill, a thicker edge and bolder text. It
+// sits above its neighbours so the whole arrow outline shows.
+.selected {
+  --chip-fill: #{$color-primary-border};
+  --chip-edge: #{$color-primary};
+  z-index: 1;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+
+  &::before {
+    inset: 2px;
+  }
+
+  &:hover:not(:disabled) {
+    --chip-fill: #{$color-primary-border};
+  }
+}

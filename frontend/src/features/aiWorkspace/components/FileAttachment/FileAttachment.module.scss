@@ -1,0 +1,60 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  max-width: $ai-attachment-max-width;
+  padding: $spacing-xs $spacing-sm;
+  background: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.thumbnail,
+.fileIcon {
+  flex-shrink: 0;
+  width: $ai-attachment-thumbnail-size;
+  height: $ai-attachment-thumbnail-size;
+  border-radius: $radius-sm;
+}
+
+.thumbnail {
+  object-fit: cover;
+}
+
+.fileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  @include text($font-size-xs, $line-height-xs-relaxed, $font-weight-medium);
+  @include truncate;
+  color: $color-text-primary;
+  text-decoration: none;
+}
+
+a.name {
+  border-radius: $radius-xs;
+  @include focus-visible-ring;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.size {
+  @include text($font-size-2xs, $line-height-3xs);
+  color: $color-text-muted;
+}

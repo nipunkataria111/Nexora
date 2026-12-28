@@ -1,0 +1,1666 @@
+{
+ "actions": [
+  {
+   "all": [
+    "agent:create"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "agent.create",
+   "resourceType": "agent",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "agent:delete"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "agent.delete",
+   "resourceType": "agent",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "agent:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "agent.read",
+   "resourceType": "agent",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "agent:update"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "agent.update",
+   "resourceType": "agent",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "api_key:manage"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "api_key.manage",
+   "resourceType": "api_key",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "artifact:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "artifact.read",
+   "resourceType": "artifact",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "audit_log:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "audit_log.read",
+   "resourceType": "audit",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "document:delete"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "document.delete",
+   "resourceType": "document",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "document:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "document.read",
+   "resourceType": "document",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "artifact:write",
+    "run:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "knowledge.approve",
+   "resourceType": "knowledge",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "artifact:write"
+   ],
+   "any": [],
+   "foreign": [
+    "project:update"
+   ],
+   "id": "knowledge.delete",
+   "resourceType": "knowledge",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "llm_configuration:manage"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "llm_configuration.manage",
+   "resourceType": "llm",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "llm_configuration:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "llm_configuration.read",
+   "resourceType": "llm",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "member:manage"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "member.manage",
+   "resourceType": "member",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "member:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "member.read",
+   "resourceType": "member",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "permission:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "permission.read",
+   "resourceType": "role",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "platform:administer"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "platform.administer",
+   "resourceType": "platform",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "platform:administer",
+    "project:create"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "project.create",
+   "resourceType": "project",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "project:delete"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "project.delete",
+   "resourceType": "project",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "member:manage",
+    "role:assign"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "project.govern",
+   "resourceType": "project",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "project:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "project.read",
+   "resourceType": "project",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "project:update"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "project.update",
+   "resourceType": "project",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "reference_data:manage"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "reference_data.manage",
+   "resourceType": "reference",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "role:assign"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "role.assign",
+   "resourceType": "role",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "role:manage"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "role.manage",
+   "resourceType": "role",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "role:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "role.read",
+   "resourceType": "role",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "run:approve"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "run.approve",
+   "resourceType": "run",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "run:cancel"
+   ],
+   "any": [],
+   "foreign": [
+    "run:cancel_any"
+   ],
+   "id": "run.cancel",
+   "resourceType": "run",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "run:provide_input"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "run.provide_input",
+   "resourceType": "run",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "run:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "run.read",
+   "resourceType": "run",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "run:resume"
+   ],
+   "any": [],
+   "foreign": [
+    "run:cancel_any"
+   ],
+   "id": "run.resume",
+   "resourceType": "run",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "run:create",
+    "workflow:execute"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "run.start",
+   "resourceType": "run",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "secret:manage"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "secret.manage",
+   "resourceType": "secret",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "secret:use"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "secret.use",
+   "resourceType": "secret",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "skill:manage"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "skill.manage",
+   "resourceType": "skill",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "skill:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "skill.read",
+   "resourceType": "skill",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "system_admin:grant"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "system_admin.grant",
+   "resourceType": "user",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "tool:create"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "tool.create",
+   "resourceType": "tool",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "tool:delete"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "tool.delete",
+   "resourceType": "tool",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "tool:execute"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "tool.execute",
+   "resourceType": "tool",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "tool:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "tool.read",
+   "resourceType": "tool",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "tool:update"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "tool.update",
+   "resourceType": "tool",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "user:approve"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "user.approve",
+   "resourceType": "user",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "user:disable"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "user.disable",
+   "resourceType": "user",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "user:enable"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "user.enable",
+   "resourceType": "user",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "user:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "user.read",
+   "resourceType": "user",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "user:reject"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "user.reject",
+   "resourceType": "user",
+   "scope": "platform",
+   "status": "active"
+  },
+  {
+   "all": [
+    "workflow:create"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "workflow.create",
+   "resourceType": "workflow",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "workflow:delete"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "workflow.delete",
+   "resourceType": "workflow",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "workflow:publish"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "workflow.publish",
+   "resourceType": "workflow",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "workflow:read"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "workflow.read",
+   "resourceType": "workflow",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "workflow:update"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "workflow.update",
+   "resourceType": "workflow",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "all": [
+    "workflow:read_all"
+   ],
+   "any": [],
+   "foreign": [],
+   "id": "workflow.view_all",
+   "resourceType": "workflow",
+   "scope": "project",
+   "status": "active"
+  }
+ ],
+ "permissions": [
+  {
+   "category": "agent",
+   "code": "agent:create",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "agent",
+   "code": "agent:delete",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "agent",
+   "code": "agent:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "agent",
+   "code": "agent:update",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "api_key",
+   "code": "api_key:manage",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "artifact",
+   "code": "artifact:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "artifact",
+   "code": "artifact:write",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "audit",
+   "code": "audit_log:read",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "document",
+   "code": "document:delete",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "document",
+   "code": "document:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "llm",
+   "code": "llm_configuration:manage",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "llm",
+   "code": "llm_configuration:read",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "member",
+   "code": "member:manage",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "member",
+   "code": "member:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "role",
+   "code": "permission:read",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "platform",
+   "code": "platform:administer",
+   "kind": "platform_exception",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "project",
+   "code": "project:create",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "project",
+   "code": "project:delete",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "project",
+   "code": "project:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "project",
+   "code": "project:update",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "reference",
+   "code": "reference_data:manage",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "role",
+   "code": "role:assign",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "role",
+   "code": "role:assign_privileged",
+   "kind": "grant_bypass",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "role",
+   "code": "role:manage",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "role",
+   "code": "role:read",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "run",
+   "code": "run:approve",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "run",
+   "code": "run:cancel",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "run",
+   "code": "run:cancel_any",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "run",
+   "code": "run:create",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "run",
+   "code": "run:provide_input",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "run",
+   "code": "run:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "run",
+   "code": "run:read_sensitive",
+   "kind": "standard",
+   "scope": "project",
+   "status": "reserved"
+  },
+  {
+   "category": "run",
+   "code": "run:resume",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "secret",
+   "code": "secret:manage",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "secret",
+   "code": "secret:use",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "skill",
+   "code": "skill:manage",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "skill",
+   "code": "skill:read",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "user",
+   "code": "system_admin:grant",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "tool",
+   "code": "tool:create",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "tool",
+   "code": "tool:delete",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "tool",
+   "code": "tool:execute",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "tool",
+   "code": "tool:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "tool",
+   "code": "tool:update",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "user",
+   "code": "user:approve",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "user",
+   "code": "user:disable",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "user",
+   "code": "user:enable",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "user",
+   "code": "user:read",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "user",
+   "code": "user:reject",
+   "kind": "standard",
+   "scope": "system",
+   "status": "active"
+  },
+  {
+   "category": "workflow",
+   "code": "workflow:create",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "workflow",
+   "code": "workflow:delete",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "workflow",
+   "code": "workflow:execute",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "workflow",
+   "code": "workflow:publish",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "workflow",
+   "code": "workflow:read",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "workflow",
+   "code": "workflow:read_all",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  },
+  {
+   "category": "workflow",
+   "code": "workflow:update",
+   "kind": "standard",
+   "scope": "project",
+   "status": "active"
+  }
+ ],
+ "roles": [
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": false,
+     "llm_configuration.manage": false,
+     "llm_configuration.read": false,
+     "permission.read": false,
+     "platform.administer": false,
+     "project.create": false,
+     "reference_data.manage": false,
+     "role.manage": false,
+     "role.read": false,
+     "skill.manage": false,
+     "skill.read": false,
+     "system_admin.grant": false,
+     "user.approve": false,
+     "user.disable": false,
+     "user.enable": false,
+     "user.read": false,
+     "user.reject": false
+    },
+    "project": {
+     "agent.create": true,
+     "agent.delete": true,
+     "agent.read": true,
+     "agent.update": true,
+     "api_key.manage": true,
+     "artifact.read": true,
+     "document.delete": true,
+     "document.read": true,
+     "knowledge.approve": true,
+     "knowledge.delete": true,
+     "member.manage": true,
+     "member.read": true,
+     "project.delete": true,
+     "project.govern": true,
+     "project.read": true,
+     "project.update": true,
+     "role.assign": true,
+     "run.approve": true,
+     "run.cancel": true,
+     "run.provide_input": true,
+     "run.read": true,
+     "run.resume": true,
+     "run.start": true,
+     "secret.manage": true,
+     "secret.use": true,
+     "tool.create": true,
+     "tool.delete": true,
+     "tool.execute": true,
+     "tool.read": true,
+     "tool.update": true,
+     "workflow.create": true,
+     "workflow.delete": true,
+     "workflow.publish": true,
+     "workflow.read": true,
+     "workflow.update": true,
+     "workflow.view_all": true
+    }
+   },
+   "implicitProject": {},
+   "name": "project_admin",
+   "permissions": [
+    "agent:create",
+    "agent:delete",
+    "agent:read",
+    "agent:update",
+    "api_key:manage",
+    "artifact:read",
+    "artifact:write",
+    "document:delete",
+    "document:read",
+    "member:manage",
+    "member:read",
+    "project:delete",
+    "project:read",
+    "project:update",
+    "role:assign",
+    "run:approve",
+    "run:cancel",
+    "run:cancel_any",
+    "run:create",
+    "run:provide_input",
+    "run:read",
+    "run:read_sensitive",
+    "run:resume",
+    "secret:manage",
+    "secret:use",
+    "tool:create",
+    "tool:delete",
+    "tool:execute",
+    "tool:read",
+    "tool:update",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:execute",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:read_all",
+    "workflow:update"
+   ],
+   "scope": "project"
+  },
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": false,
+     "llm_configuration.manage": false,
+     "llm_configuration.read": false,
+     "permission.read": false,
+     "platform.administer": false,
+     "project.create": false,
+     "reference_data.manage": false,
+     "role.manage": false,
+     "role.read": false,
+     "skill.manage": false,
+     "skill.read": false,
+     "system_admin.grant": false,
+     "user.approve": false,
+     "user.disable": false,
+     "user.enable": false,
+     "user.read": false,
+     "user.reject": false
+    },
+    "project": {
+     "agent.create": false,
+     "agent.delete": false,
+     "agent.read": false,
+     "agent.update": false,
+     "api_key.manage": false,
+     "artifact.read": false,
+     "document.delete": false,
+     "document.read": false,
+     "knowledge.approve": false,
+     "knowledge.delete": false,
+     "member.manage": false,
+     "member.read": false,
+     "project.delete": false,
+     "project.govern": false,
+     "project.read": true,
+     "project.update": false,
+     "role.assign": false,
+     "run.approve": true,
+     "run.cancel": false,
+     "run.provide_input": true,
+     "run.read": true,
+     "run.resume": false,
+     "run.start": false,
+     "secret.manage": false,
+     "secret.use": false,
+     "tool.create": false,
+     "tool.delete": false,
+     "tool.execute": false,
+     "tool.read": false,
+     "tool.update": false,
+     "workflow.create": false,
+     "workflow.delete": false,
+     "workflow.publish": false,
+     "workflow.read": false,
+     "workflow.update": false,
+     "workflow.view_all": false
+    }
+   },
+   "implicitProject": {},
+   "name": "project_approver",
+   "permissions": [
+    "project:read",
+    "run:approve",
+    "run:provide_input",
+    "run:read"
+   ],
+   "scope": "project"
+  },
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": false,
+     "llm_configuration.manage": false,
+     "llm_configuration.read": false,
+     "permission.read": false,
+     "platform.administer": false,
+     "project.create": false,
+     "reference_data.manage": false,
+     "role.manage": false,
+     "role.read": false,
+     "skill.manage": false,
+     "skill.read": false,
+     "system_admin.grant": false,
+     "user.approve": false,
+     "user.disable": false,
+     "user.enable": false,
+     "user.read": false,
+     "user.reject": false
+    },
+    "project": {
+     "agent.create": true,
+     "agent.delete": true,
+     "agent.read": true,
+     "agent.update": true,
+     "api_key.manage": false,
+     "artifact.read": true,
+     "document.delete": false,
+     "document.read": false,
+     "knowledge.approve": true,
+     "knowledge.delete": true,
+     "member.manage": false,
+     "member.read": true,
+     "project.delete": false,
+     "project.govern": false,
+     "project.read": true,
+     "project.update": false,
+     "role.assign": false,
+     "run.approve": true,
+     "run.cancel": true,
+     "run.provide_input": true,
+     "run.read": true,
+     "run.resume": true,
+     "run.start": true,
+     "secret.manage": false,
+     "secret.use": false,
+     "tool.create": true,
+     "tool.delete": true,
+     "tool.execute": true,
+     "tool.read": true,
+     "tool.update": true,
+     "workflow.create": true,
+     "workflow.delete": true,
+     "workflow.publish": true,
+     "workflow.read": true,
+     "workflow.update": true,
+     "workflow.view_all": false
+    }
+   },
+   "implicitProject": {},
+   "name": "project_builder",
+   "permissions": [
+    "agent:create",
+    "agent:delete",
+    "agent:read",
+    "agent:update",
+    "artifact:read",
+    "artifact:write",
+    "member:read",
+    "project:read",
+    "run:approve",
+    "run:cancel",
+    "run:create",
+    "run:provide_input",
+    "run:read",
+    "run:resume",
+    "tool:create",
+    "tool:delete",
+    "tool:execute",
+    "tool:read",
+    "tool:update",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:execute",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:update"
+   ],
+   "scope": "project"
+  },
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": false,
+     "llm_configuration.manage": false,
+     "llm_configuration.read": false,
+     "permission.read": false,
+     "platform.administer": false,
+     "project.create": false,
+     "reference_data.manage": false,
+     "role.manage": false,
+     "role.read": false,
+     "skill.manage": false,
+     "skill.read": false,
+     "system_admin.grant": false,
+     "user.approve": false,
+     "user.disable": false,
+     "user.enable": false,
+     "user.read": false,
+     "user.reject": false
+    },
+    "project": {
+     "agent.create": false,
+     "agent.delete": false,
+     "agent.read": true,
+     "agent.update": false,
+     "api_key.manage": false,
+     "artifact.read": true,
+     "document.delete": false,
+     "document.read": false,
+     "knowledge.approve": true,
+     "knowledge.delete": true,
+     "member.manage": false,
+     "member.read": true,
+     "project.delete": false,
+     "project.govern": false,
+     "project.read": true,
+     "project.update": false,
+     "role.assign": false,
+     "run.approve": true,
+     "run.cancel": true,
+     "run.provide_input": true,
+     "run.read": true,
+     "run.resume": true,
+     "run.start": true,
+     "secret.manage": false,
+     "secret.use": false,
+     "tool.create": false,
+     "tool.delete": false,
+     "tool.execute": false,
+     "tool.read": true,
+     "tool.update": false,
+     "workflow.create": false,
+     "workflow.delete": false,
+     "workflow.publish": false,
+     "workflow.read": true,
+     "workflow.update": false,
+     "workflow.view_all": false
+    }
+   },
+   "implicitProject": {},
+   "name": "project_operator",
+   "permissions": [
+    "agent:read",
+    "artifact:read",
+    "artifact:write",
+    "member:read",
+    "project:read",
+    "run:approve",
+    "run:cancel",
+    "run:create",
+    "run:provide_input",
+    "run:read",
+    "run:resume",
+    "tool:read",
+    "workflow:execute",
+    "workflow:read"
+   ],
+   "scope": "project"
+  },
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": false,
+     "llm_configuration.manage": false,
+     "llm_configuration.read": false,
+     "permission.read": false,
+     "platform.administer": false,
+     "project.create": false,
+     "reference_data.manage": false,
+     "role.manage": false,
+     "role.read": false,
+     "skill.manage": false,
+     "skill.read": false,
+     "system_admin.grant": false,
+     "user.approve": false,
+     "user.disable": false,
+     "user.enable": false,
+     "user.read": false,
+     "user.reject": false
+    },
+    "project": {
+     "agent.create": false,
+     "agent.delete": false,
+     "agent.read": true,
+     "agent.update": false,
+     "api_key.manage": false,
+     "artifact.read": true,
+     "document.delete": false,
+     "document.read": false,
+     "knowledge.approve": false,
+     "knowledge.delete": false,
+     "member.manage": false,
+     "member.read": true,
+     "project.delete": false,
+     "project.govern": false,
+     "project.read": true,
+     "project.update": false,
+     "role.assign": false,
+     "run.approve": false,
+     "run.cancel": false,
+     "run.provide_input": false,
+     "run.read": true,
+     "run.resume": false,
+     "run.start": false,
+     "secret.manage": false,
+     "secret.use": false,
+     "tool.create": false,
+     "tool.delete": false,
+     "tool.execute": false,
+     "tool.read": true,
+     "tool.update": false,
+     "workflow.create": false,
+     "workflow.delete": false,
+     "workflow.publish": false,
+     "workflow.read": true,
+     "workflow.update": false,
+     "workflow.view_all": false
+    }
+   },
+   "implicitProject": {},
+   "name": "project_viewer",
+   "permissions": [
+    "agent:read",
+    "artifact:read",
+    "member:read",
+    "project:read",
+    "run:read",
+    "tool:read",
+    "workflow:read"
+   ],
+   "scope": "project"
+  },
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": true,
+     "llm_configuration.manage": false,
+     "llm_configuration.read": false,
+     "permission.read": false,
+     "platform.administer": false,
+     "project.create": false,
+     "reference_data.manage": false,
+     "role.manage": false,
+     "role.read": true,
+     "skill.manage": false,
+     "skill.read": false,
+     "system_admin.grant": false,
+     "user.approve": false,
+     "user.disable": false,
+     "user.enable": false,
+     "user.read": true,
+     "user.reject": false
+    },
+    "project": {
+     "agent.create": false,
+     "agent.delete": false,
+     "agent.read": false,
+     "agent.update": false,
+     "api_key.manage": false,
+     "artifact.read": false,
+     "document.delete": false,
+     "document.read": false,
+     "knowledge.approve": false,
+     "knowledge.delete": false,
+     "member.manage": false,
+     "member.read": false,
+     "project.delete": false,
+     "project.govern": false,
+     "project.read": false,
+     "project.update": false,
+     "role.assign": false,
+     "run.approve": false,
+     "run.cancel": false,
+     "run.provide_input": false,
+     "run.read": false,
+     "run.resume": false,
+     "run.start": false,
+     "secret.manage": false,
+     "secret.use": false,
+     "tool.create": false,
+     "tool.delete": false,
+     "tool.execute": false,
+     "tool.read": false,
+     "tool.update": false,
+     "workflow.create": false,
+     "workflow.delete": false,
+     "workflow.publish": false,
+     "workflow.read": false,
+     "workflow.update": false,
+     "workflow.view_all": false
+    }
+   },
+   "implicitProject": {},
+   "name": "platform_auditor",
+   "permissions": [
+    "audit_log:read",
+    "role:read",
+    "user:read"
+   ],
+   "scope": "system"
+  },
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": true,
+     "llm_configuration.manage": true,
+     "llm_configuration.read": true,
+     "permission.read": true,
+     "platform.administer": true,
+     "project.create": true,
+     "reference_data.manage": true,
+     "role.manage": true,
+     "role.read": true,
+     "skill.manage": true,
+     "skill.read": true,
+     "system_admin.grant": true,
+     "user.approve": true,
+     "user.disable": true,
+     "user.enable": true,
+     "user.read": true,
+     "user.reject": true
+    },
+    "project": {
+     "agent.create": false,
+     "agent.delete": false,
+     "agent.read": false,
+     "agent.update": false,
+     "api_key.manage": false,
+     "artifact.read": false,
+     "document.delete": false,
+     "document.read": false,
+     "knowledge.approve": false,
+     "knowledge.delete": false,
+     "member.manage": false,
+     "member.read": false,
+     "project.delete": false,
+     "project.govern": false,
+     "project.read": false,
+     "project.update": false,
+     "role.assign": false,
+     "run.approve": false,
+     "run.cancel": false,
+     "run.provide_input": false,
+     "run.read": false,
+     "run.resume": false,
+     "run.start": false,
+     "secret.manage": false,
+     "secret.use": false,
+     "tool.create": false,
+     "tool.delete": false,
+     "tool.execute": false,
+     "tool.read": false,
+     "tool.update": false,
+     "workflow.create": false,
+     "workflow.delete": false,
+     "workflow.publish": false,
+     "workflow.read": false,
+     "workflow.update": false,
+     "workflow.view_all": false
+    }
+   },
+   "implicitProject": {
+    "agent.create": true,
+    "agent.delete": true,
+    "agent.read": true,
+    "agent.update": true,
+    "api_key.manage": true,
+    "artifact.read": true,
+    "document.delete": true,
+    "document.read": true,
+    "knowledge.approve": true,
+    "knowledge.delete": true,
+    "member.manage": true,
+    "member.read": true,
+    "project.delete": true,
+    "project.govern": true,
+    "project.read": true,
+    "project.update": true,
+    "role.assign": true,
+    "run.approve": true,
+    "run.cancel": true,
+    "run.provide_input": true,
+    "run.read": true,
+    "run.resume": true,
+    "run.start": true,
+    "secret.manage": true,
+    "secret.use": true,
+    "tool.create": true,
+    "tool.delete": true,
+    "tool.execute": true,
+    "tool.read": true,
+    "tool.update": true,
+    "workflow.create": true,
+    "workflow.delete": true,
+    "workflow.publish": true,
+    "workflow.read": true,
+    "workflow.update": true,
+    "workflow.view_all": true
+   },
+   "name": "system_admin",
+   "permissions": [
+    "audit_log:read",
+    "llm_configuration:manage",
+    "llm_configuration:read",
+    "permission:read",
+    "platform:administer",
+    "project:create",
+    "reference_data:manage",
+    "role:assign_privileged",
+    "role:manage",
+    "role:read",
+    "skill:manage",
+    "skill:read",
+    "system_admin:grant",
+    "user:approve",
+    "user:disable",
+    "user:enable",
+    "user:read",
+    "user:reject"
+   ],
+   "scope": "system"
+  },
+  {
+   "capabilities": {
+    "platform": {
+     "audit_log.read": false,
+     "llm_configuration.manage": false,
+     "llm_configuration.read": false,
+     "permission.read": true,
+     "platform.administer": false,
+     "project.create": false,
+     "reference_data.manage": false,
+     "role.manage": false,
+     "role.read": true,
+     "skill.manage": false,
+     "skill.read": false,
+     "system_admin.grant": false,
+     "user.approve": true,
+     "user.disable": true,
+     "user.enable": true,
+     "user.read": true,
+     "user.reject": true
+    },
+    "project": {
+     "agent.create": false,
+     "agent.delete": false,
+     "agent.read": false,
+     "agent.update": false,
+     "api_key.manage": false,
+     "artifact.read": false,
+     "document.delete": false,
+     "document.read": false,
+     "knowledge.approve": false,
+     "knowledge.delete": false,
+     "member.manage": false,
+     "member.read": false,
+     "project.delete": false,
+     "project.govern": false,
+     "project.read": false,
+     "project.update": false,
+     "role.assign": false,
+     "run.approve": false,
+     "run.cancel": false,
+     "run.provide_input": false,
+     "run.read": false,
+     "run.resume": false,
+     "run.start": false,
+     "secret.manage": false,
+     "secret.use": false,
+     "tool.create": false,
+     "tool.delete": false,
+     "tool.execute": false,
+     "tool.read": false,
+     "tool.update": false,
+     "workflow.create": false,
+     "workflow.delete": false,
+     "workflow.publish": false,
+     "workflow.read": false,
+     "workflow.update": false,
+     "workflow.view_all": false
+    }
+   },
+   "implicitProject": {},
+   "name": "user_admin",
+   "permissions": [
+    "permission:read",
+    "role:read",
+    "user:approve",
+    "user:disable",
+    "user:enable",
+    "user:read",
+    "user:reject"
+   ],
+   "scope": "system"
+  }
+ ]
+}

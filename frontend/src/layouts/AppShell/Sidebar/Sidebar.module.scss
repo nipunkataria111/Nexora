@@ -1,0 +1,286 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: $sidebar-width;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: $color-surface;
+  border-right: $border-width solid $color-border;
+  transition: width $transition-base;
+}
+
+// ---------- Brand ----------
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: $topbar-height;
+  padding: 0 $spacing-lg;
+  border-bottom: $border-width solid $color-border-subtle;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm-plus;
+  border-radius: $radius-md;
+  text-decoration: none;
+  @include focus-visible-ring;
+}
+
+.logoMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: $avatar-size;
+  height: $avatar-size;
+  background: $color-primary;
+  border-radius: $radius-md;
+  color: $color-text-inverse;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.brandProduct {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  letter-spacing: $letter-spacing-brand;
+  color: $color-text-muted;
+}
+
+.collapseButton {
+  border-radius: $radius-sm;
+}
+
+// ---------- Navigation ----------
+.navigation {
+  flex: 1;
+  min-height: 0;
+  padding: $spacing-md;
+  overflow-y: auto;
+}
+
+.group + .group {
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: $border-width solid $color-border-subtle;
+}
+
+.groupLabel {
+  @include text($font-size-2xs, $line-height-2xs, $font-weight-semibold);
+  padding: 0 $spacing-sm-plus $spacing-xs;
+  letter-spacing: $letter-spacing-section;
+  text-transform: uppercase;
+  color: $color-text-placeholder;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3xs;
+}
+
+.navItem {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  height: $nav-item-height;
+  padding: 0 $spacing-sm-plus;
+  border-radius: $radius-md;
+  color: $color-text-tertiary;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+
+  @include focus-visible-ring;
+}
+
+.navItemActive,
+.navItemActive:hover {
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+// ---------- Current user ----------
+.account {
+  position: relative;
+  flex-shrink: 0;
+  padding: $spacing-sm;
+  border-top: $border-width solid $color-border-subtle;
+}
+
+.userFooter {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm-plus;
+  width: 100%;
+  padding: $spacing-sm;
+  border: 0;
+  border-radius: $radius-md;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+
+  @include focus-visible-ring;
+}
+
+.accountChevron {
+  margin-left: auto;
+  color: $color-text-muted;
+}
+
+.accountMenu {
+  position: absolute;
+  z-index: $z-index-dropdown;
+  right: $spacing-sm;
+  bottom: calc(100% - $spacing-xs);
+  left: $spacing-sm;
+  overflow: hidden;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  box-shadow: $shadow-dropdown;
+}
+
+.accountMenuIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  padding: $spacing-md;
+  border-bottom: $border-width solid $color-border-subtle;
+}
+
+.accountMenuName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.accountMenuEmail {
+  @include text($font-size-xs, $line-height-xs, $font-weight-regular);
+  overflow: hidden;
+  color: $color-text-muted;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountMenuItem {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: $spacing-sm-plus;
+  padding: $spacing-md;
+  border: 0;
+  background: $color-surface;
+  color: $color-danger-text;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: $color-danger-bg;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  @include focus-visible-ring;
+}
+
+.avatar {
+  @include text($font-size-xs, $line-height-xs-relaxed, $font-weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: $radius-full;
+  background: linear-gradient(135deg, $color-primary 0%, $color-avatar-gradient-end 100%);
+  color: $color-text-inverse;
+}
+
+.userText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.userName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  @include truncate;
+  max-width: 100%;
+  color: $color-text-primary;
+}
+
+.userRole {
+  @include text($font-size-xs, $line-height-xs, $font-weight-medium);
+  margin: 5.33px 0 2.67px;
+  padding: 0 $spacing-xs;
+  border-radius: $radius-xs;
+  background: $color-surface-neutral;
+  color: $color-text-secondary;
+}
+
+// ---------- Collapsed (icon-only) ----------
+.collapsed {
+  width: $sidebar-width-collapsed;
+
+  .brandRow {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .brand,
+  .groupLabel,
+  .navLabel,
+  .userText {
+    @include visually-hidden;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .userFooter {
+    justify-content: center;
+  }
+
+  .accountChevron {
+    @include visually-hidden;
+  }
+
+  .accountMenu {
+    right: auto;
+    bottom: $spacing-xs;
+    left: calc(100% + $spacing-xs);
+    width: 224px;
+  }
+}

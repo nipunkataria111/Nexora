@@ -1,0 +1,40 @@
+@use "../../../../styles/tokens" as *;
+
+.icon {
+  display: block;
+}
+
+.queued,
+.cancelled {
+  color: $color-text-placeholder;
+}
+
+.running {
+  color: $color-primary;
+  animation: turn 1s linear infinite;
+}
+
+.needs_input,
+.interrupted {
+  color: $color-warning-text;
+}
+
+.completed {
+  color: $color-success-text;
+}
+
+.failed {
+  color: $color-danger-text;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running {
+    animation: none;
+  }
+}

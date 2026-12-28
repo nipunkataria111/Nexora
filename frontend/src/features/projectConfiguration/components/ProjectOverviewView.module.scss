@@ -1,0 +1,99 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.statusCard {
+  @include card-surface;
+  padding: $spacing-4xl $spacing-xl;
+  text-align: center;
+}
+
+.notFound {
+  @include body-md;
+  color: $color-text-secondary;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+// ---------- Stat cards (Figma 170:6684) ----------
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacing-lg;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.statCard {
+  @include reset-button;
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: $spacing-lg;
+  text-align: left;
+  transition: border-color $transition-fast;
+  @include focus-visible-ring;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.statLabel {
+  @include text($font-size-xs, $line-height-xs-relaxed, $font-weight-medium);
+  color: $color-text-muted;
+}
+
+.statValue {
+  @include text($font-size-stat, $line-height-stat, $font-weight-semibold);
+  padding-top: $spacing-sm;
+  letter-spacing: $letter-spacing-stat;
+  color: $color-text-primary;
+}
+
+.statCaption {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-2xs;
+  color: $color-text-muted;
+}
+
+// ---------- Details + activity (Figma 170:6739: 3 of 5 columns + 2 of 5) ----------
+.panels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: $spacing-xl;
+  align-items: start;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.detailsPanel {
+  grid-column: span 3;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-column: auto;
+  }
+}
+
+.panels > :last-child {
+  grid-column: span 2;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-column: auto;
+  }
+}
+
+.viewAll {
+  color: $color-text-tertiary;
+}

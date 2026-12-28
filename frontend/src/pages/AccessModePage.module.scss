@@ -1,0 +1,63 @@
+@use "../styles/tokens" as *;
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: $color-page-bg;
+}
+.card {
+  width: min(100%, 560px);
+  display: grid;
+  gap: 18px;
+  padding: 36px;
+  border: 1px solid $color-border;
+  border-radius: 16px;
+  background: $color-surface;
+}
+.eyebrow {
+  margin: 0;
+  color: $color-text-muted;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.card h1 {
+  margin: 0;
+  color: $color-text-primary;
+  font-size: 28px;
+}
+.description {
+  margin: 0;
+  color: $color-text-muted;
+  line-height: 1.5;
+}
+.securityNote {
+  padding: 12px;
+  border: 1px solid $color-warning-border;
+  border-radius: 8px;
+  background: $color-warning-bg;
+  color: $color-warning-text;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.modeChoices {
+  display: flex;
+  gap: 10px;
+}
+.roleForm {
+  display: grid;
+  gap: 16px;
+}
+.roleForm > div {
+  display: grid;
+  gap: 7px;
+  color: $color-text-primary;
+  font-weight: 600;
+}
+.permissionSummary {
+  margin: 0;
+  color: $color-text-muted;
+  font-size: 13px;
+}

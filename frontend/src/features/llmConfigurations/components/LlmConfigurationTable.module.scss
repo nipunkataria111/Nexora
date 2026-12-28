@@ -1,0 +1,8 @@
+@use "../../../styles/tokens" as *;
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-2xs;
+}

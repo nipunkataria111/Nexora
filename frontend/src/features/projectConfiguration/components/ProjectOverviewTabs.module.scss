@@ -1,0 +1,56 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.emptyActivity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-5xl + $spacing-sm $spacing-xl;
+  text-align: center;
+}
+
+.emptyIcon {
+  width: $empty-state-icon-size;
+  height: $empty-state-icon-size;
+  margin-bottom: $spacing-sm;
+  color: $color-text-placeholder;
+}
+
+.emptyTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-secondary;
+}
+
+.emptyText {
+  @include helper-text;
+  padding-top: $spacing-2xs;
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityItem {
+  padding: $spacing-md $spacing-xl;
+
+  & + & {
+    border-top: $border-width solid $color-border-subtle;
+  }
+}
+
+.activityTitle {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  color: $color-text-primary;
+}
+
+.activityMeta {
+  @include text($font-size-xs, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}

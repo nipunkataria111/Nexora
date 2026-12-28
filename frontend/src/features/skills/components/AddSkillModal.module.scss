@@ -1,0 +1,155 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+// ---------- Creation method (Figma 40:12910) ----------
+.methods {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  padding: 0 0 $spacing-xs;
+  color: $color-text-secondary;
+}
+
+.methodGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-md;
+}
+
+.methodCard {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition:
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+.methodSelected {
+  background: $color-primary-subtle;
+  border-color: $color-primary;
+}
+
+.methodRadio {
+  @include visually-hidden;
+}
+
+.methodIcon {
+  width: $creation-method-icon-size;
+  height: $creation-method-icon-size;
+  color: $color-primary;
+}
+
+.methodLabel {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: block;
+  color: $color-text-primary;
+}
+
+.methodDescription {
+  @include helper-text;
+  display: block;
+}
+
+// ---------- Upload (Figma 40:12936) ----------
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-xl;
+  background: $color-surface-muted;
+  border: $border-width-dashed dashed $color-border-input;
+  border-radius: $radius-md;
+  text-align: center;
+  transition: border-color $transition-fast;
+}
+
+.dropzoneActive {
+  border-color: $color-primary;
+}
+
+.dropzoneIcon {
+  color: $color-text-tertiary;
+}
+
+.dropzoneText {
+  @include text($font-size-md, $line-height-md-relaxed);
+  padding-top: $spacing-xs;
+  color: $color-text-secondary;
+}
+
+.browseButton {
+  @include reset-button;
+  border-radius: $radius-xs;
+  color: $color-primary;
+  text-decoration: underline;
+  @include focus-visible-ring;
+}
+
+.dropzoneHint {
+  @include helper-text;
+  padding-top: $spacing-2xs;
+}
+
+.hiddenInput {
+  @include visually-hidden;
+}
+
+.selectedFile {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm-plus $spacing-md;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.fileIcon {
+  color: $color-text-tertiary;
+}
+
+.fileName {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  @include truncate;
+  color: $color-text-primary;
+}
+
+.fileSize {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  flex-shrink: 0;
+  color: $color-text-muted;
+}
+
+.fileStatus {
+  margin-left: auto;
+}
+
+.fileError {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-danger-text;
+}

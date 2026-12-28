@@ -1,0 +1,116 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// A plain message (notice, error): sized to the column, long text wraps.
+.message {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.error {
+  color: $color-danger-text;
+}
+
+// Multi-line text keeps its line breaks, and long tokens wrap.
+.plain {
+  @include text($font-size-md, $line-height-md-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// A workflow's result. It fills the message column so tables and code have room, and
+// `min-width` lets them scroll inside the card instead of widening the page.
+.card {
+  @include card-surface;
+  align-self: stretch;
+  min-width: 0;
+  // Opening or closing the card must not make the browser re-anchor the scroll position to the
+  // button at its foot, which would carry the reader to the end of the result.
+  overflow-anchor: none;
+}
+
+// The actions stay in reach while a long result is read: they stick just under the pipeline
+// (which is itself sticky; the workspace screen publishes its height).
+.header {
+  position: sticky;
+  top: var(--pipeline-slot-height, 0px);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-xs $spacing-md;
+  padding: $spacing-xs $spacing-sm $spacing-xs $spacing-lg;
+  background: $color-surface;
+  border-bottom: $border-width solid $color-border-subtle;
+  border-radius: $radius-lg $radius-lg 0 0;
+}
+
+.title {
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+  color: $color-text-primary;
+}
+
+.titleIcon {
+  color: $color-primary;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $spacing-2xs;
+}
+
+// Positioned so that anything absolutely placed inside (such as the visually hidden Copy
+// announcements) is cut off with the folded part, not left to stretch the page below the card.
+.body {
+  position: relative;
+  padding: $spacing-xl $spacing-2xl $spacing-2xl;
+
+  @include respond-below($breakpoint-tablet) {
+    padding: $spacing-lg;
+  }
+}
+
+// A long result is folded to the top of it; "Show more" opens the rest.
+.collapsed {
+  max-height: min(#{$ai-output-collapsed-height}, #{$ai-output-collapsed-max-viewport-height});
+  overflow: hidden;
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: $spacing-sm $spacing-lg;
+  border-top: $border-width solid $color-border-subtle;
+  border-radius: 0 0 $radius-lg $radius-lg;
+}
+
+// Fades the cut-off text out above the button, so it reads as continuing, not as clipped.
+.fade::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: $ai-output-fade-height;
+  background: linear-gradient(to bottom, transparent, $color-surface);
+  content: "";
+  pointer-events: none;
+}
+
+.toggleExpanded svg {
+  transform: rotate(180deg);
+}
+
+.exportError {
+  @include helper-text;
+  padding: $spacing-xs $spacing-lg;
+  border-bottom: $border-width solid $color-border-subtle;
+  color: $color-danger-text;
+}

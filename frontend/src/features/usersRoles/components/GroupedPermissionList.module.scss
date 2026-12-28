@@ -1,0 +1,53 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.category {
+  @include text($font-size-md, $line-height-md, $font-weight-semibold);
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  padding-bottom: $spacing-xs;
+  border-bottom: $border-width solid $color-border-subtle;
+  color: $color-text-primary;
+}
+
+.count {
+  @include helper-text;
+  font-weight: $font-weight-regular;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: $spacing-xs 0;
+}
+
+.name {
+  @include body-md;
+  color: $color-text-secondary;
+}
+
+.code {
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  color: $color-text-muted;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  @include helper-text;
+}

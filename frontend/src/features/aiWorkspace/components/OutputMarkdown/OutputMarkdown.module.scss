@@ -1,0 +1,92 @@
+@use "../../../../styles/tokens" as *;
+
+.markdown {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-width: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0;
+  }
+
+  code {
+    padding: 0 $spacing-2xs;
+    border-radius: $radius-xs;
+    background: $color-surface-neutral;
+    font-size: $font-size-code;
+  }
+
+  hr {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: $border-width solid $color-border;
+  }
+}
+
+.heading {
+  margin: $spacing-xs 0 0;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  font-weight: 600;
+}
+
+h3.heading {
+  font-size: $font-size-lg;
+}
+
+.list {
+  margin: 0;
+  padding-left: $spacing-xl;
+}
+
+.depth1 {
+  margin-left: $spacing-lg;
+}
+
+.depth2 {
+  margin-left: $spacing-2xl * 1.5;
+}
+
+.depth3 {
+  margin-left: $spacing-2xl * 2;
+}
+
+.tableWrapper {
+  max-width: 100%;
+  overflow-x: auto;
+
+  table {
+    border-collapse: collapse;
+    font-size: $font-size-xs;
+  }
+
+  th,
+  td {
+    padding: $spacing-2xs $spacing-sm;
+    border: $border-width solid $color-border;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: $color-surface-neutral;
+    color: $color-text-primary;
+    font-weight: 600;
+  }
+}
+
+.code {
+  margin: 0;
+  padding: $spacing-sm;
+  overflow-x: auto;
+  border-radius: $radius-sm;
+  background: $color-surface-neutral;
+  font-size: $font-size-code;
+  white-space: pre;
+}

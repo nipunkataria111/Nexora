@@ -1,0 +1,103 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+@mixin code-text {
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  line-height: $line-height-code;
+  tab-size: 2;
+}
+
+.editor {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: $color-surface-muted;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.gutter {
+  @include code-text;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: $code-gutter-width;
+  padding: $spacing-sm $spacing-sm $spacing-sm 0;
+  overflow: hidden;
+  border-right: $border-width solid $color-border;
+  color: $color-text-placeholder;
+  text-align: right;
+  user-select: none;
+}
+
+.lineNumber {
+  display: block;
+}
+
+.codeArea {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.highlight,
+.input {
+  @include code-text;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  overflow: auto;
+  white-space: pre;
+  border: none;
+}
+
+.highlight {
+  color: $color-text-primary;
+  pointer-events: none;
+}
+
+.input {
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: $color-text-primary;
+
+  &:read-only {
+    caret-color: transparent;
+  }
+
+  &::selection {
+    background: rgba($color-primary, 0.18);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 0 $radius-md $radius-md 0;
+  }
+}
+
+.line {
+  display: inline;
+}
+
+.front-matter-delimiter,
+.code-fence {
+  color: $color-code-muted;
+}
+
+.front-matter-entry,
+.heading {
+  color: $color-code-key;
+}
+
+.code {
+  color: $color-code-string;
+}
+
+.list,
+.plain {
+  color: $color-text-primary;
+}

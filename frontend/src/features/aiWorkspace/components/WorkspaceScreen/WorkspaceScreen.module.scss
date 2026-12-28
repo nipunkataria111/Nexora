@@ -1,0 +1,81 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// The page under the top bar: one conversation column that uses all the width the sidebar leaves.
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pageTitle {
+  @include visually-hidden;
+}
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  // Containing block for absolutely positioned descendants (the visually-hidden labels in the live
+  // activity). Without it they are placed against the page, not scrolled or clipped by this
+  // scroller, and a tall thread stretches the document into a blank, scrollable page.
+  position: relative;
+}
+
+.content {
+  width: 100%;
+  padding: $spacing-xl $workspace-column-gutter;
+
+  @include respond-below($breakpoint-tablet) {
+    padding-inline: $spacing-lg;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-md;
+  padding-bottom: $spacing-md;
+}
+
+.footnote {
+  @include text($font-size-sm, $line-height-xs-relaxed);
+  color: $color-text-muted;
+}
+
+// ---------- Composer dock ----------
+.dock {
+  flex-shrink: 0;
+  background: $color-page-bg;
+  border-top: $border-width solid $color-border;
+}
+
+.dockContent {
+  width: 100%;
+  padding: $spacing-md $workspace-column-gutter;
+
+  @include respond-below($breakpoint-tablet) {
+    padding-inline: $spacing-lg;
+  }
+}
+
+// Figma keeps a 22px strip under the composer with its text hidden; the text stays for screen readers.
+.hint {
+  @include visually-hidden;
+}
+
+.dockContent::after {
+  content: "";
+  display: block;
+  height: 22px;
+}

@@ -1,0 +1,25 @@
+# Each project has its own ignore rules: backend/.gitignore and frontend/.gitignore.
+#
+# The root-only rules (leading "/") keep local files, including secrets, from being committed.
+/.env
+/.env.*
+!/.env.example
+/.local/
+/.venv/
+
+# Caches created when a tool is run from the repository root
+__pycache__/
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
+/.hypothesis/
+/.import_linter_cache/
+/.coverage
+/.claude-flow
+/.claude-flow/data
+
+# A personal sign-in token kept for local testing: never committed.
+/token.txt
+
+# Local agent session files
+.claude-flow/

@@ -1,0 +1,10 @@
+@use "../../../../styles/tokens" as *;
+
+.plain {
+  display: block;
+}
+
+.formatted {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

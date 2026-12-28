@@ -1,0 +1,71 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.button {
+  @include reset-button;
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-lg;
+  border: $border-width solid transparent;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast;
+  @include focus-visible-ring;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.primary {
+  background: $color-primary;
+  border-color: $color-primary;
+  color: $color-text-inverse;
+  box-shadow: $shadow-button;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-hover;
+  }
+}
+
+.secondary {
+  background: $color-surface;
+  border-color: $color-border-input;
+  color: $color-text-secondary;
+  box-shadow: $shadow-button;
+
+  &:hover:not(:disabled) {
+    background: $color-surface-muted;
+  }
+}
+
+.danger {
+  background: $color-surface;
+  border-color: $color-danger-border;
+  color: $color-danger-text;
+
+  &:hover:not(:disabled) {
+    background: $color-danger-bg;
+  }
+}
+
+// Text-only action (e.g. "Cancel", "Back").
+.ghost {
+  background: transparent;
+  color: $color-text-secondary;
+
+  &:hover:not(:disabled) {
+    background: $color-surface-neutral;
+  }
+}
+
+.size-sm {
+  @include text($font-size-sm, $line-height-xs-relaxed, $font-weight-medium);
+  padding: $spacing-xs $spacing-md;
+}

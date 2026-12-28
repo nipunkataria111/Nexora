@@ -1,0 +1,39 @@
+@use "../../styles/tokens" as *;
+
+// The field and the list are SearchableSelect's; only the ticked rows differ.
+.input {
+  text-overflow: ellipsis;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  padding: $spacing-xs $spacing-sm-plus;
+  border-radius: $radius-sm;
+  cursor: pointer;
+}
+
+.box {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: $border-width solid $color-border-input;
+  border-radius: $radius-sm;
+}
+
+.checked {
+  border-color: $color-primary;
+  background: $color-primary;
+  color: $color-text-inverse;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}

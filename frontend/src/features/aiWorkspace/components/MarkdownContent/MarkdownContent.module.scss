@@ -1,0 +1,237 @@
+@use "../../../../styles/tokens" as *;
+@use "../../../../styles/mixins" as *;
+
+// Flow content: blocks are spaced by one gap, so output of any length and shape gets the same
+// rhythm without per-element margins.
+.markdown {
+  @include text($font-size-md, $line-height-md-relaxed);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  min-width: 0;
+  color: $color-text-secondary;
+  overflow-wrap: anywhere;
+
+  // The first block starts at the top of its container, whatever it is.
+  > :first-child {
+    margin-top: 0;
+  }
+
+  p {
+    // Chat-style: a single line break in the source stays a line break.
+    white-space: pre-line;
+  }
+
+  ul,
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    padding-left: $spacing-2xl;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li {
+    padding-left: $spacing-2xs;
+
+    > ul,
+    > ol {
+      margin-top: $spacing-2xs;
+    }
+
+    > p + p {
+      margin-top: $spacing-xs;
+    }
+
+    // Markers carry the brand colour, so a list reads as structure and not as stray text.
+    &::marker {
+      color: $color-primary;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  // GFM task lists ("- [x] done").
+  input[type="checkbox"] {
+    margin-right: $spacing-xs;
+    accent-color: $color-primary;
+  }
+
+  strong {
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  blockquote {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    padding: $spacing-xs $spacing-lg;
+    background: $color-surface-muted;
+    border-left: $border-width-indicator solid $color-primary-border;
+    border-radius: 0 $radius-md $radius-md 0;
+    color: $color-text-tertiary;
+  }
+
+  hr {
+    width: 100%;
+    border: 0;
+    border-top: $border-width solid $color-border;
+  }
+
+  del {
+    color: $color-text-muted;
+  }
+}
+
+.heading1,
+.heading2,
+.heading3,
+.heading4 {
+  color: $color-text-primary;
+}
+
+// Headings open a section: a wide gap above, a tight one to what they introduce.
+.heading1 {
+  @include text($font-size-xl, $line-height-xl, $font-weight-semibold);
+  margin-top: $spacing-lg;
+  letter-spacing: $letter-spacing-title;
+}
+
+.heading2 {
+  @include text($font-size-lg, $line-height-lg, $font-weight-semibold);
+  margin-top: $spacing-lg;
+  padding-bottom: $spacing-sm;
+  border-bottom: $border-width solid $color-border;
+}
+
+.heading3 {
+  @include text($font-size-md, $line-height-md-relaxed, $font-weight-semibold);
+  margin-top: $spacing-sm;
+}
+
+// Deepest levels read as labels, as section labels do elsewhere in the app.
+.heading4 {
+  @include label-caps;
+  margin-top: $spacing-sm;
+  color: $color-text-muted;
+}
+
+.link {
+  border-radius: $radius-xs;
+  color: $color-primary;
+  text-decoration: underline;
+  text-underline-offset: $spacing-3xs;
+  @include focus-visible-ring;
+
+  &:hover {
+    color: $color-primary-hover;
+  }
+}
+
+.imageAlt {
+  color: $color-text-muted;
+  font-style: italic;
+}
+
+.inlineCode {
+  padding: 1px $spacing-xs;
+  background: $color-surface-neutral;
+  border: $border-width solid $color-border;
+  border-radius: $radius-xs;
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  color: $color-text-primary;
+}
+
+// ---------- Code blocks ----------
+.codeBlock {
+  margin: 0;
+  overflow: hidden;
+  background: $color-surface-muted;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-2xs $spacing-sm $spacing-2xs $spacing-md;
+  border-bottom: $border-width solid $color-border;
+}
+
+.codeLanguage {
+  @include label-caps;
+  color: $color-text-muted;
+}
+
+.codePre {
+  margin: 0;
+  padding: $spacing-md;
+  overflow-x: auto;
+  font-family: $font-family-mono;
+  font-size: $font-size-code;
+  line-height: $line-height-code;
+  color: $color-text-primary;
+  // Long lines wrap rather than push the message wider than the screen.
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  @include focus-visible-ring;
+}
+
+// ---------- Tables ----------
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  @include focus-visible-ring;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  @include text($font-size-md, $line-height-md);
+
+  th,
+  td {
+    min-width: 112px;
+    padding: $spacing-md $spacing-lg;
+    border-bottom: $border-width solid $color-border-subtle;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: normal;
+  }
+
+  // Header cells match the app's data tables.
+  th {
+    @include label-caps;
+    padding-block: $spacing-sm-plus;
+    background: $color-surface-muted;
+    border-bottom-color: $color-border;
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+
+  // The first column names the row.
+  td:first-child {
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover td {
+    background: $color-surface-muted;
+  }
+}

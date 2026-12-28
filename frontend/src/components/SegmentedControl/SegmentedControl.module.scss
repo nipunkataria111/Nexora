@@ -1,0 +1,32 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.group {
+  display: inline-flex;
+  padding: $spacing-3xs;
+  background: $color-surface-neutral;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+}
+
+.segment {
+  @include reset-button;
+  @include text($font-size-md, $line-height-md, $font-weight-medium);
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast;
+  @include focus-visible-ring;
+
+  &:hover:not(.selected) {
+    color: $color-text-secondary;
+  }
+}
+
+.selected {
+  background: $color-surface;
+  color: $color-text-primary;
+  box-shadow: $shadow-button;
+}

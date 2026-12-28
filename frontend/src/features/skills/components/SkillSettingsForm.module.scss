@@ -1,0 +1,19 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+// Figma 40:12973: Name (wide) / Category / Status.
+.topRow {
+  display: grid;
+  grid-template-columns: 4fr 3fr 3fr;
+  gap: $spacing-md;
+
+  @include respond-below($breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

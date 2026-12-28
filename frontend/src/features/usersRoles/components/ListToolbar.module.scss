@@ -1,0 +1,37 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding-bottom: $spacing-lg;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-md;
+
+  // Search grows to a readable width; filters keep their natural size.
+  > :first-child {
+    width: $toolbar-search-width;
+
+    @include respond-below($breakpoint-tablet) {
+      width: 100%;
+    }
+  }
+
+  > :not(:first-child) {
+    min-width: $toolbar-status-filter-width-labelled;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
